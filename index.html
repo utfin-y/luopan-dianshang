@@ -1,0 +1,2442 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电商罗盘 · 电商专业方向诊断（最终版）</title>
+<style>
+/* ============================================================
+   电商罗盘 · 视觉升级层
+   纸感编辑排版 + 深色封面 + 玉青/琥珀强调
+   ============================================================ */
+:root{
+  --paper:#F5F1E8;
+  --paper-2:#FAF7F0;
+  --card:#FFFFFF;
+  --ink:#111A20;
+  --ink-2:#2C3843;
+  --muted:#6B7480;
+  --faint:#79818B;
+  --line:rgba(17,26,32,.10);
+  --line-2:rgba(17,26,32,.18);
+  --jade:#0F5F5C;
+  --jade-2:#1B7A74;
+  --jade-3:#3FA79C;
+  --jade-soft:#E9F2EE;
+  --amber:#B0762A;
+  --amber-2:#D9A441;
+  --amber-soft:#F8EDDA;
+  --danger:#9C2F26;
+  --r-sm:10px;
+  --r-md:14px;
+  --r-lg:20px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --shadow-1:
+    0 1px 0 rgba(255,255,255,.85) inset,
+    0 1px 2px rgba(20,30,35,.04),
+    0 18px 36px -28px rgba(20,30,35,.45);
+  --shadow-2:
+    0 1px 0 rgba(255,255,255,.9) inset,
+    0 2px 6px rgba(20,30,35,.06),
+    0 28px 60px -32px rgba(20,30,35,.55);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Source Han Sans SC",sans-serif;
+  font-size:15px;
+  line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  font-feature-settings:"palt" 1;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(70% 46% at 12% -4%, rgba(15,95,92,.075), transparent 62%),
+    radial-gradient(46% 32% at 92% 6%, rgba(176,118,42,.07), transparent 60%),
+    radial-gradient(60% 40% at 50% 106%, rgba(15,95,92,.05), transparent 60%);
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.28;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+}
+::selection{background:rgba(176,118,42,.22);color:var(--ink)}
+a{color:var(--jade);text-decoration:none}
+
+.wrap{
+  position:relative;
+  z-index:1;
+  max-width:820px;
+  margin:0 auto;
+  padding:0 20px 72px;
+}
+
+.serif,.cover h1,.qtext,.rhead h2,.lprice,.acard b,.ps-big{
+  font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+}
+
+/* ---------------- cover ---------------- */
+.cover{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  width:100vw;
+  margin-left:calc(50% - 50vw);
+  padding:clamp(64px,11vh,110px) 24px clamp(48px,8vh,72px);
+  min-height:min(92svh,840px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#F2EDE2;
+  border-radius:0 0 clamp(24px,4vw,40px) clamp(24px,4vw,40px);
+  background:
+    radial-gradient(64% 52% at 50% -6%, rgba(46,143,134,.34), transparent 64%),
+    radial-gradient(46% 40% at 104% 104%, rgba(176,118,42,.20), transparent 62%),
+    radial-gradient(40% 42% at -4% 88%, rgba(46,143,134,.14), transparent 62%),
+    linear-gradient(180deg,#0C191C 0%,#0A1315 58%,#0B1517 100%);
+  box-shadow:0 40px 80px -60px rgba(10,20,22,.8);
+}
+.cover::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.18;
+  mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.4'/%3E%3C/svg%3E");
+}
+#coverFx{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
+}
+.cover > *:not(#coverFx):not(.scroll-cue){
+  position:relative;
+  z-index:1;
+}
+.cover .scroll-cue{
+  position:absolute;
+  left:50%;
+  bottom:18px;
+  transform:translateX(-50%);
+  z-index:2;
+  font-size:10px;
+  letter-spacing:.28em;
+  color:rgba(242,237,226,.38);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.cover .scroll-cue::after{
+  content:"";
+  width:1px;
+  height:22px;
+  background:linear-gradient(180deg,rgba(242,237,226,.45),transparent);
+}
+
+.compass{
+  width:96px;
+  height:96px;
+  margin:0 auto 20px;
+  opacity:.95;
+  filter:drop-shadow(0 12px 30px rgba(0,0,0,.45));
+}
+.cover .compass circle[stroke]{stroke:rgba(233,223,200,.34)}
+.cover .compass path[fill="#1f6f78"]{fill:#E4C88A}
+.cover .compass path[fill="#b7791f"]{fill:#2E8F86}
+.cover .compass circle[fill="#14213d"]{fill:#E4C88A}
+.cover .compass text{fill:rgba(233,223,200,.42);font-family:system-ui,sans-serif}
+
+.kicker{
+  margin:0 0 20px;
+  font-size:10.5px;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  font-weight:600;
+  color:#9CC8C0;
+}
+.cover h1{
+  margin:0;
+  font-size:clamp(50px,10.5vw,88px);
+  line-height:1.06;
+  letter-spacing:.12em;
+  font-weight:700;
+  color:#F7F2E7;
+  text-shadow:0 1px 0 rgba(255,255,255,.10),0 28px 60px rgba(0,0,0,.45);
+}
+.cover .sub{
+  max-width:31em;
+  margin:18px auto 0;
+  font-size:clamp(14.5px,2.3vw,17px);
+  line-height:1.9;
+  color:rgba(242,237,226,.72);
+}
+.cover .rule{
+  width:48px;
+  height:2px;
+  margin:26px auto;
+  background:linear-gradient(90deg,transparent,#D9A441,transparent);
+}
+.cover .meta{font-size:12.5px;color:rgba(242,237,226,.55)}
+.cover .meta b{color:#F2EDE2}
+
+.stats{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin:26px 0 30px;
+}
+.stats div{
+  min-width:104px;
+  padding:11px 18px;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:14px;
+  background:rgba(255,255,255,.045);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.stats b{
+  display:block;
+  font-family:"Songti SC","Noto Serif SC",serif;
+  font-size:24px;
+  line-height:1.3;
+  color:#F7F2E7;
+  font-variant-numeric:tabular-nums;
+}
+.stats span{
+  font-size:10.5px;
+  letter-spacing:.09em;
+  color:rgba(242,237,226,.55);
+}
+
+.who{
+  width:min(370px,100%);
+  margin:0 auto 14px;
+  text-align:left;
+}
+.who label{
+  display:block;
+  margin-bottom:8px;
+  font-size:11px;
+  line-height:1.7;
+  letter-spacing:.02em;
+  color:rgba(242,237,226,.58);
+}
+.who input{
+  width:100%;
+  height:48px;
+  padding:0 16px;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;
+  background:rgba(255,255,255,.06);
+  color:#F7F2E7;
+  font-family:inherit;
+  font-size:15px;
+  outline:none;
+  transition:border-color .2s var(--ease),background .2s,box-shadow .2s;
+}
+.who input::placeholder{color:rgba(242,237,226,.34)}
+.who input:hover{border-color:rgba(255,255,255,.26)}
+.who input:focus{
+  border-color:#D9A441;
+  background:rgba(255,255,255,.09);
+  box-shadow:0 0 0 4px rgba(217,164,65,.16);
+}
+
+.cover .hint{
+  margin-top:18px;
+  font-size:11px;
+  line-height:1.9;
+  color:rgba(242,237,226,.56);
+}
+.resume{margin-top:12px}
+
+/* ---------------- buttons ---------------- */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:0;
+  border-radius:12px;
+  padding:14px 26px;
+  background:var(--jade);
+  color:#F7F3EA;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:.02em;
+  cursor:pointer;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.18) inset,
+    0 12px 26px -14px rgba(15,95,92,.6);
+  transition:transform .18s var(--ease),background .2s,box-shadow .2s,border-color .2s;
+}
+.btn:hover{
+  background:var(--jade-2);
+  transform:translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.22) inset,
+    0 18px 34px -16px rgba(15,95,92,.7);
+}
+.btn:active{transform:translateY(0) scale(.99)}
+.btn:focus-visible{outline:2px solid var(--amber-2);outline-offset:3px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn.ghost{
+  background:transparent;
+  color:var(--jade);
+  border:1px solid var(--line-2);
+  box-shadow:none;
+}
+.btn.ghost:hover{background:#fff;border-color:rgba(15,95,92,.45);transform:translateY(-1px)}
+.btn.small{font-size:12.5px;padding:9px 16px;border-radius:10px}
+.btn.block{width:100%}
+
+.cover .btn{
+  min-width:220px;
+  margin-top:6px;
+  background:linear-gradient(180deg,#EFD7A4,#DDB673);
+  color:#141A16;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.55) inset,
+    0 20px 40px -20px rgba(228,200,138,.55);
+}
+.cover .btn:hover{
+  background:linear-gradient(180deg,#F6E2B6,#E7C688);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.65) inset,
+    0 26px 48px -22px rgba(228,200,138,.7);
+}
+.cover .btn.ghost{
+  min-width:0;
+  margin-top:0;
+  background:rgba(255,255,255,.05);
+  color:rgba(242,237,226,.82);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:none;
+}
+.cover .btn.ghost:hover{background:rgba(255,255,255,.10);color:#F7F2E7}
+.cover .btn:focus-visible{outline-color:#F2EDE2}
+
+/* ---------------- quiz ---------------- */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:0;
+  padding:20px 0 10px;
+  font-size:11px;
+  letter-spacing:.12em;
+  color:var(--muted);
+  background:linear-gradient(180deg,rgba(245,241,232,.96) 70%,rgba(245,241,232,0));
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.topbar span:first-child{font-weight:600;color:var(--ink-2)}
+.bar{
+  height:4px;
+  border-radius:99px;
+  background:rgba(17,26,32,.08);
+  overflow:hidden;
+}
+.bar > i{
+  display:block;
+  height:100%;
+  border-radius:99px;
+  background:linear-gradient(90deg,var(--jade),var(--jade-3) 72%,var(--amber-2));
+  box-shadow:0 0 12px rgba(23,114,111,.35);
+  animation:barIn .55s var(--ease) both;
+}
+
+.qcard{
+  position:relative;
+  margin-top:16px;
+  padding:clamp(22px,4.2vw,32px);
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-2);
+  animation:cardIn .45s var(--ease) both;
+}
+.qno{
+  font-size:10.5px;
+  letter-spacing:.22em;
+  font-weight:700;
+  color:var(--jade);
+  text-transform:uppercase;
+}
+.qtext{
+  margin:12px 0 24px;
+  font-size:clamp(22px,4.2vw,29px);
+  font-weight:700;
+  line-height:1.5;
+  letter-spacing:.01em;
+  color:var(--ink);
+}
+.opts{display:grid;gap:10px}
+.opt{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:15px 16px;
+  text-align:left;
+  font-family:inherit;
+  font-size:15px;
+  line-height:1.55;
+  color:var(--ink-2);
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:12px;
+  cursor:pointer;
+  transition:transform .16s var(--ease),border-color .2s,background .2s,box-shadow .2s;
+}
+.opt:hover{
+  transform:translateX(2px);
+  border-color:rgba(15,95,92,.42);
+  background:#fff;
+  box-shadow:0 10px 22px -18px rgba(20,30,35,.7);
+}
+.opt:active{transform:translateX(2px) scale(.996)}
+.opt:focus-visible{outline:2px solid var(--amber-2);outline-offset:2px}
+.opt .dot{
+  position:relative;
+  width:18px;
+  height:18px;
+  flex:none;
+  border:1.5px solid rgba(17,26,32,.26);
+  border-radius:50%;
+  transition:border-color .2s,background .2s,box-shadow .2s;
+}
+.opt.on{
+  border-color:var(--jade);
+  background:var(--jade-soft);
+  box-shadow:0 0 0 1px rgba(15,95,92,.18) inset;
+}
+.opt.on .dot{border-color:var(--jade);background:var(--jade)}
+.opt.on .dot::after{
+  content:"";
+  position:absolute;
+  inset:4px;
+  border-radius:50%;
+  background:#fff;
+}
+.actions{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:22px;
+}
+.tiny{font-size:11px;line-height:1.6;color:var(--faint);letter-spacing:.02em}
+
+/* ---------------- report ---------------- */
+.rhead{text-align:center;padding:40px 0 10px}
+.rhead .k{
+  font-size:10.5px;
+  letter-spacing:.3em;
+  font-weight:700;
+  color:var(--jade);
+  text-transform:uppercase;
+}
+.rhead h2{
+  margin:10px 0 8px;
+  font-size:clamp(34px,7vw,48px);
+  line-height:1.2;
+  letter-spacing:.06em;
+  font-weight:700;
+  color:var(--ink);
+}
+.rhead .m{
+  font-size:12px;
+  letter-spacing:.01em;
+  color:var(--muted);
+}
+
+.sec{margin-top:36px}
+.sec > h3{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:0 0 14px;
+  padding-bottom:9px;
+  border-bottom:1px solid var(--line);
+  font-size:11.5px;
+  letter-spacing:.16em;
+  font-weight:700;
+  color:var(--jade);
+  text-transform:uppercase;
+}
+.sec > h3::before{
+  content:"";
+  width:18px;
+  height:2px;
+  flex:none;
+  background:var(--amber-2);
+}
+
+.card{
+  padding:20px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r-md);
+  box-shadow:var(--shadow-1);
+}
+
+.concl{display:grid;gap:10px}
+.cc{
+  padding:14px 16px;
+  border:1px solid var(--line);
+  border-left:3px solid var(--jade);
+  border-radius:0 12px 12px 0;
+  background:linear-gradient(90deg,rgba(15,95,92,.045),rgba(255,255,255,0) 68%);
+}
+.cc b{
+  display:block;
+  margin-bottom:4px;
+  font-size:10px;
+  letter-spacing:.14em;
+  color:var(--muted);
+}
+.cc span{font-size:14.5px;font-weight:500;line-height:1.75}
+
+.dir{display:grid;gap:4px}
+.drow{display:flex;align-items:center;gap:12px;padding:6px 0}
+.dname{width:104px;flex:none;font-size:13px;font-weight:600}
+.dtrack{
+  flex:1;
+  height:6px;
+  border-radius:99px;
+  background:rgba(17,26,32,.07);
+  overflow:hidden;
+}
+.dtrack i{
+  display:block;
+  height:100%;
+  border-radius:99px;
+  background:linear-gradient(90deg,var(--jade),var(--jade-3));
+}
+.dpct{
+  width:48px;
+  text-align:right;
+  font-size:12px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.why{
+  margin:0 0 14px 116px;
+  font-size:12px;
+  line-height:1.7;
+  color:var(--muted);
+}
+
+.dims{display:grid;gap:2px}
+.dim{
+  display:grid;
+  grid-template-columns:76px 1fr 34px;
+  align-items:center;
+  gap:12px;
+  margin:8px 0;
+  font-size:12.5px;
+}
+.dim .t{height:6px;border-radius:99px;background:rgba(17,26,32,.07);overflow:hidden}
+.dim .t i{display:block;height:100%;background:linear-gradient(90deg,#9CC6BE,var(--jade))}
+.dim .v{text-align:right;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.radar{display:grid;grid-template-columns:250px 1fr;gap:20px;align-items:center}
+.radar svg{overflow:visible}
+.radar svg polygon[stroke="#dcd6ca"]{stroke:rgba(17,26,32,.13)}
+.radar svg line[stroke="#dcd6ca"]{stroke:rgba(17,26,32,.10)}
+.radar svg polygon[fill="rgba(31,111,120,.18)"]{fill:rgba(15,95,92,.14);stroke:var(--jade);stroke-width:1.6}
+.radar svg circle[fill="#1f6f78"]{fill:var(--jade)}
+.radar svg text[fill="#4b5563"]{fill:#5A636D;font-size:10.5px}
+
+table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  font-size:12.5px;
+  font-variant-numeric:tabular-nums;
+}
+th,td{
+  padding:11px 12px;
+  text-align:left;
+  vertical-align:top;
+  border-bottom:1px solid var(--line);
+}
+th{
+  background:transparent;
+  border-bottom:1px solid var(--line-2);
+  font-size:10.5px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--muted);
+  white-space:nowrap;
+}
+tr:nth-child(even) td{background:rgba(17,26,32,.014)}
+tr:last-child td{border-bottom:0}
+.qids{font-size:10.5px;color:var(--faint);line-height:1.6}
+
+.tag{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 9px;
+  border-radius:99px;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.02em;
+  white-space:nowrap;
+}
+.tag.ok{background:rgba(15,95,92,.10);color:#0C514D}
+.tag.mid{background:rgba(176,118,42,.13);color:#8A5A14}
+.tag.low{background:rgba(156,47,38,.09);color:#9C2F26}
+
+.plan{display:grid;gap:0}
+.prow{
+  display:grid;
+  grid-template-columns:84px 1fr;
+  gap:14px;
+  padding:14px 0;
+  border-bottom:1px dashed var(--line);
+}
+.prow:last-child{border-bottom:0}
+.pw{font-size:11px;font-weight:700;color:var(--jade);letter-spacing:.03em}
+.pt{font-size:13px;line-height:1.65}
+.pt .out{display:block;margin-top:4px;font-size:11.5px;color:var(--muted)}
+.check{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:8px;
+  font-size:11.5px;
+  color:var(--muted);
+  cursor:pointer;
+  user-select:none;
+}
+.check input{width:15px;height:15px;accent-color:var(--jade);cursor:pointer}
+.check.done{color:var(--jade);text-decoration:line-through}
+.progressline{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+  font-size:11.5px;
+  color:var(--muted);
+}
+.progressline b{color:var(--jade);font-variant-numeric:tabular-nums}
+
+.ladder{display:grid;gap:10px}
+.lrow{
+  display:grid;
+  grid-template-columns:70px 1fr auto;
+  gap:8px 12px;
+  align-items:center;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--paper-2);
+  transition:border-color .2s,background .2s,transform .2s;
+}
+.lrow:hover{border-color:var(--line-2)}
+.lrow.hot{border-color:rgba(15,95,92,.38);background:var(--jade-soft)}
+.lprice{
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:var(--jade);
+  font-variant-numeric:tabular-nums;
+}
+.lname{font-size:12.5px;font-weight:600;line-height:1.5}
+.lnote{grid-column:2 / 4;font-size:10.5px;line-height:1.6;color:var(--muted)}
+.lrec{
+  padding:2px 9px;
+  border-radius:99px;
+  background:var(--jade);
+  color:#fff;
+  font-size:10px;
+  white-space:nowrap;
+}
+.lrow.hot .lrec{background:var(--amber)}
+
+.note{font-size:11.5px;line-height:1.8;color:var(--muted)}
+
+details{
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+  transition:border-color .2s,box-shadow .2s;
+}
+details[open]{border-color:var(--line-2);box-shadow:var(--shadow-1)}
+details + details{margin-top:10px}
+summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 16px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--ink);
+  list-style:none;
+  cursor:pointer;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--jade);font-weight:700;line-height:1}
+details[open] summary::after{content:"－"}
+.details-body{
+  padding:14px 16px 16px;
+  border-top:1px solid var(--line);
+}
+
+.demo-banner{
+  position:sticky;
+  top:0;
+  z-index:30;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:0 0 12px;
+  padding:10px 14px;
+  border-radius:0 0 12px 12px;
+  background:linear-gradient(90deg,#B0762A,#C68B37);
+  color:#FFF8EC;
+  font-size:12px;
+  box-shadow:0 12px 24px -18px rgba(120,76,20,.9);
+}
+.demo-banner button{
+  border:0;
+  border-radius:99px;
+  padding:6px 12px;
+  background:#FFF8EC;
+  color:#7A4C10;
+  font-family:inherit;
+  font-size:11.5px;
+  font-weight:700;
+  white-space:nowrap;
+  cursor:pointer;
+}
+
+.advice{display:grid;gap:12px}
+.acard{
+  position:relative;
+  overflow:hidden;
+  padding:16px 18px 15px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+  box-shadow:0 1px 0 rgba(255,255,255,.85) inset,0 16px 32px -30px rgba(20,30,35,.6);
+}
+.acard::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:3px;
+  background:linear-gradient(180deg,var(--amber-2),rgba(176,118,42,.12));
+}
+.acard b{
+  position:absolute;
+  right:14px;
+  top:12px;
+  font-size:12px;
+  letter-spacing:.1em;
+  color:rgba(176,118,42,.5);
+}
+.at{padding-right:30px;font-size:14.5px;font-weight:700}
+.aw{margin-top:3px;font-size:12px;line-height:1.7;color:var(--muted)}
+.ah{margin-top:6px;font-size:12px;line-height:1.7;color:var(--ink-2)}
+.awarn{
+  margin-top:12px;
+  padding:12px 14px;
+  border-left:3px solid var(--amber-2);
+  border-radius:0 10px 10px 0;
+  background:var(--amber-soft);
+  font-size:12px;
+  line-height:1.75;
+  color:#4B3A1F;
+}
+
+.reslist{display:grid;gap:8px}
+.res{
+  display:block;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--paper-2);
+  color:inherit;
+  transition:border-color .2s,background .2s,transform .2s,box-shadow .2s;
+}
+.res:hover{
+  transform:translateY(-1px);
+  border-color:rgba(15,95,92,.38);
+  background:#fff;
+  box-shadow:0 14px 26px -24px rgba(20,30,35,.7);
+}
+.res b{display:block;font-size:12.5px;line-height:1.5}
+.res span{display:block;margin-top:3px;font-size:11px;color:var(--muted)}
+.ropen{float:right;font-style:normal;font-size:10.5px;font-weight:700;color:var(--jade)}
+
+.jd{
+  margin-top:10px;
+  padding:14px 16px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+}
+.jd.hot{border-left:3px solid var(--jade);background:var(--jade-soft)}
+.jdhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.jdhead b{font-size:14px;line-height:1.45}
+.jdtype{
+  padding:2px 8px;
+  border-radius:99px;
+  background:var(--jade-soft);
+  color:var(--jade);
+  font-size:10px;
+  white-space:nowrap;
+}
+.jdtype.g{background:#F5EEDF;color:#7A5C22}
+.calibtag{
+  display:inline-block;
+  margin-left:2px;
+  padding:3px 9px;
+  border:1px solid rgba(176,118,42,.28);
+  border-radius:99px;
+  background:var(--amber-soft);
+  color:#8A5A00;
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:0;
+  text-transform:none;
+  vertical-align:middle;
+}
+.jdmeta{margin-top:4px;font-size:11px;color:var(--muted)}
+.jdgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.jdgrid i{font-style:normal;font-size:11px;font-weight:700;color:var(--jade)}
+.jdgrid ul{margin:5px 0 0 16px;padding:0}
+.jdgrid li{margin-bottom:3px;font-size:11.5px;line-height:1.65;color:#374151}
+.jddims{
+  margin-top:10px;
+  padding-top:8px;
+  border-top:1px dashed var(--line);
+  font-size:10.5px;
+  color:var(--muted);
+}
+.jdgroup{margin:16px 0 2px;font-size:11.5px;font-weight:700;color:var(--ink)}
+.olink{color:var(--jade);font-weight:700;white-space:nowrap;border-bottom:1px solid rgba(15,95,92,.25)}
+.olink:hover{border-bottom-color:var(--jade)}
+
+textarea{
+  width:100%;
+  min-height:78px;
+  margin-top:10px;
+  padding:11px 12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--paper-2);
+  color:var(--ink);
+  font-family:inherit;
+  font-size:13px;
+  line-height:1.7;
+  resize:vertical;
+  outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+textarea:focus{border-color:var(--jade);background:#fff;box-shadow:0 0 0 3px rgba(15,95,92,.12)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.foot{
+  margin-top:36px;
+  text-align:center;
+  font-size:10.5px;
+  line-height:1.9;
+  color:var(--faint);
+}
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin-top:30px;
+}
+
+.parent-sheet{
+  max-width:760px;
+  margin:28px auto 0;
+  padding:30px 32px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-2);
+}
+.parent-sheet h1{margin:6px 0 2px;font-family:"Songti SC","Noto Serif SC",serif;font-size:30px;letter-spacing:.04em}
+.ps-kicker{font-size:10px;letter-spacing:.24em;font-weight:700;color:var(--jade);text-transform:uppercase}
+.ps-meta{margin:0 0 18px;font-size:11.5px;color:var(--muted)}
+.parent-sheet h3{
+  margin:20px 0 6px;
+  font-size:12px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--jade);
+}
+.parent-sheet p,.parent-sheet li{font-size:12.5px;line-height:1.8}
+.parent-sheet ul{margin:0 0 0 18px;padding:0}
+.ps-big{margin:0 0 6px;font-size:26px;font-weight:700;letter-spacing:.03em}
+.ps-big span{margin-left:10px;font-size:11.5px;font-weight:400;color:var(--muted)}
+.ps-foot{
+  margin-top:20px;
+  padding-top:10px;
+  border-top:1px solid var(--line);
+  font-size:10.5px;
+  line-height:1.8;
+  color:var(--faint);
+}
+
+/* ---------------- motion ---------------- */
+.reveal{
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity .62s var(--ease),transform .62s var(--ease);
+}
+.reveal.is-in{opacity:1;transform:none}
+
+.cover .kicker,.cover h1,.cover .sub,.cover .rule,.cover .stats,.cover .who,.cover .hint{
+  animation:rise .8s var(--ease) both;
+}
+.cover h1{animation-delay:.05s}
+.cover .sub{animation-delay:.10s}
+.cover .rule{animation-delay:.14s}
+.cover .stats{animation-delay:.18s}
+.cover .who{animation-delay:.22s}
+.cover .hint{animation-delay:.26s}
+
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.995)}}
+@keyframes barIn{from{width:0}}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* ---------------- responsive ---------------- */
+@media (max-width:640px){
+  .wrap{padding:0 16px 56px}
+  .cover{width:100vw;margin-left:calc(50% - 50vw);padding-left:20px;padding-right:20px}
+  .radar{grid-template-columns:1fr;gap:12px}
+  .two{grid-template-columns:1fr}
+  .jdgrid{grid-template-columns:1fr}
+  .why{margin-left:0}
+  .dim{grid-template-columns:64px 1fr 32px;gap:10px}
+  .parent-sheet{padding:22px 18px}
+  .stats div{min-width:92px;padding:10px 14px}
+  .toolbar .btn{flex:1 1 140px}
+  .actions{flex-direction:column;align-items:stretch}
+  .actions .btn{width:100%}
+  .tiny{text-align:center}
+}
+@media (max-height:720px){
+  .cover{min-height:auto;padding-top:56px;padding-bottom:64px}
+  .cover .scroll-cue{display:none}
+}
+
+/* ---------------- print ---------------- */
+@media print{
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body::before,body::after{display:none}
+  .no-print{display:none!important}
+  .demo-banner{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .cover{
+    width:auto;
+    margin:0;
+    min-height:0;
+    padding:20px 0 14px;
+    border-radius:0;
+    background:#fff!important;
+    color:var(--ink);
+    box-shadow:none;
+  }
+  .cover h1,.cover .sub,.cover .kicker,.cover .stats b,.cover .stats span,.cover .hint,.cover .meta{color:var(--ink)!important}
+  .cover .hint{color:#555!important}
+  .cover .stats div{border-color:var(--line);background:#fff}
+  .cover .compass,#coverFx,.cover .scroll-cue,.cover .who,.cover .rule{display:none!important}
+  .cover .btn{display:none!important}
+  .card,.cc,.acard,details,table,.parent-sheet,.qcard{box-shadow:none}
+  .sec{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+  .reveal{opacity:1!important;transform:none!important}
+}
+
+
+.demo-banner{position:sticky;top:0;z-index:20;background:#b7791f;color:#fff;padding:9px 14px;font-size:12.5px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:0 0 10px 10px;margin:-6px -2px 10px}
+.demo-banner button{border:0;background:#fff;color:#8a4b00;font-weight:700;border-radius:99px;padding:6px 12px;font-size:12px;cursor:pointer;white-space:nowrap}
+.advice{display:grid;gap:10px}
+.acard{position:relative;background:#fff;border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:0 12px 12px 0;padding:12px 14px 12px 16px}
+.acard b{position:absolute;right:12px;top:10px;font-size:11px;color:#c9b48a;letter-spacing:.1em}
+.at{font-weight:700;font-size:14.5px;padding-right:28px}
+.aw{font-size:12.5px;color:#6b7280;margin-top:2px}
+.ah{font-size:12.5px;margin-top:5px;color:#1f2937}
+.awarn{margin-top:10px;background:#fff8ec;border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:10px 12px;font-size:12.5px;color:#4b3a1f;line-height:1.6}
+.reslist{display:grid;gap:8px}
+.res{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:inherit;background:#fbfaf7}
+.res:hover{border-color:var(--teal);background:var(--soft)}
+.res b{display:block;font-size:13px;line-height:1.4}
+.res span{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+.ropen{float:right;font-style:normal;font-size:11px;color:var(--teal);font-weight:700}
+.olink{color:var(--teal);font-weight:700;text-decoration:none;white-space:nowrap}
+.olink:hover{text-decoration:underline}
+.btn.small{padding:6px 10px;font-size:12px;border-radius:8px}
+input[type=file]{font-size:12px;color:var(--muted)}
+.who{display:flex;gap:12px;justify-content:center;margin:16px 0 12px;flex-wrap:wrap}
+.who label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted);text-align:left}
+.who input{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;width:150px;background:#fff;color:var(--ink);font-family:inherit}
+.who input:focus{outline:none;border-color:var(--jade);box-shadow:0 0 0 3px rgba(15,95,92,.10)}
+.school p{font-size:13.5px;line-height:1.75}
+.modal{position:fixed;inset:0;z-index:99;background:rgba(17,26,32,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.paybox{background:#fff;border-radius:16px;padding:24px;max-width:420px;width:100%;box-shadow:0 30px 80px -30px rgba(20,30,35,.55)}
+.pay-kicker{font-size:10px;letter-spacing:.18em;color:var(--jade);font-weight:700}
+.paybox h3{font-size:22px;margin:6px 0 4px;color:var(--ink)}
+.paybox p{font-size:13px;color:var(--muted);margin:0}
+.pay-note{font-size:12px;line-height:1.7;color:var(--muted);background:#f7faf9;border-radius:8px;padding:10px;margin:12px 0}
+.pay-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.cover{background:var(--paper)!important;color:var(--ink)!important}
+.cover::before{display:none!important}
+.cover h1{color:var(--ink)!important;text-shadow:none!important}
+.cover .kicker{color:var(--jade)!important;letter-spacing:.18em}
+.cover .sub{color:var(--muted)!important}
+.cover .rule{background:linear-gradient(90deg,transparent,var(--jade),transparent)!important}
+.cover .method{font-size:12.5px;color:var(--jade);margin:0 auto 4px;letter-spacing:.01em;max-width:34em;line-height:1.7}
+.cover .hint{color:var(--faint)!important}
+.cover .scroll-cue{color:var(--faint)!important}
+.cover .compass circle[stroke]{stroke:rgba(15,95,92,.28)!important}
+.cover .compass path[fill="#1f6f78"]{fill:var(--jade)!important}
+.cover .compass path[fill="#b7791f"]{fill:var(--amber)!important}
+.cover .compass circle[fill="#14213d"]{fill:var(--ink)!important}
+.cover .compass text{fill:var(--faint)!important}
+.cover .btn{background:var(--jade)!important;color:#fff!important;box-shadow:0 14px 30px -16px rgba(15,95,92,.55)!important}
+.cover .btn:hover{background:var(--jade-2)!important}
+.cover .btn.ghost{background:#fff!important;color:var(--jade)!important;border:1px solid var(--line-2)!important;box-shadow:none!important}
+.pdate{display:block;font-size:10.5px;color:var(--faint);font-weight:400;margin-top:2px}
+.std{display:block;font-size:11px;color:var(--faint);margin-top:2px}
+.calc-intro{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}
+.ci{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fbfaf7}
+.ci b{font-size:16px;color:var(--jade);line-height:1}
+.ci span{font-size:12px;line-height:1.55;color:var(--ink-2)}
+.ccnote{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.55}
+.advice{gap:10px}
+.acard{position:relative;border-left:3px solid var(--jade);padding:14px 16px}
+.acard.ac1{border-left-color:var(--amber)}
+.acard.ac3{border-left-color:var(--danger)}
+.ahead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.anum{font-size:11px;color:var(--faint);font-weight:700}
+.atag{font-size:10px;letter-spacing:.08em;font-weight:700;color:var(--jade);background:var(--jade-soft);padding:2px 7px;border-radius:999px}
+.ac1 .atag{color:var(--amber);background:var(--amber-soft)}
+.ac3 .atag{color:var(--danger);background:#f7e9e7}
+.at{font-size:17px;font-weight:800;line-height:1.35;margin:0 0 6px}
+.aw{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+.aw i,.ah i{font-style:normal;font-weight:700;color:var(--faint);margin-right:6px}
+.ah{font-size:13px;line-height:1.65;background:#f7faf9;border-radius:8px;padding:8px 10px}
+.ah i{color:var(--jade);display:block;margin:0 0 2px}
+.howlist{margin:2px 0 0 18px;padding:0}
+.howlist li{font-size:12.5px;line-height:1.7;margin:0 0 1px}
+textarea{width:100%;min-height:72px;border:1px solid var(--line);border-radius:10px;padding:10px;font-family:inherit;font-size:13px;resize:vertical;background:#fbfaf7}
+.parent-sheet{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 30px}
+.parent-sheet h1{font-size:28px;margin:0 0 4px}
+.ps-kicker{font-size:11px;letter-spacing:.2em;color:var(--teal);font-weight:700}
+.ps-meta{font-size:12px;color:var(--muted);margin:0 0 14px}
+.parent-sheet h3{font-size:14px;margin:16px 0 6px;color:var(--teal)}
+.parent-sheet p,.parent-sheet li{font-size:13px;line-height:1.7}
+.parent-sheet ul{margin:0 0 0 18px;padding:0}
+.ps-big{font-size:24px;font-weight:800;margin:0 0 4px}
+.ps-big span{font-size:12px;font-weight:400;color:var(--muted);margin-left:8px}
+.ps-foot{font-size:11px;color:var(--muted);margin-top:16px;border-top:1px solid var(--line);padding-top:8px}
+@media print{.parent-sheet{border:0;padding:0;max-width:none}}
+
+/* ---------- 使用前协议 ---------- */
+#gate{position:fixed;inset:0;box-sizing:border-box;z-index:99999;background:rgba(10,20,26,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+#gate .gcard{width:100%;max-width:600px;box-sizing:border-box;max-height:90vh;background:#FAF7F0;color:#111A20;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden}
+#gate .ghead{padding:18px 22px 10px;border-bottom:1px solid rgba(17,26,32,.08);flex:none}
+#gate .gk{font-size:11px;letter-spacing:.18em;color:#0F5F5C;font-weight:700}
+#gate h2{margin:6px 0 0;font-size:20px;line-height:1.3}
+#gate .gbody{padding:14px 22px;overflow:auto;font-size:13px;line-height:1.75;color:#2C3843}
+#gate .gbody p{margin:0 0 9px}
+#gate .gbody b{color:#111A20}
+#gate .gfoot{padding:12px 22px 18px;border-top:1px solid rgba(17,26,32,.08);background:#fff;flex:none}
+#gate .gcheck{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.5;cursor:pointer}
+#gate .gcheck input{margin-top:3px;width:16px;height:16px;flex:none}
+#gate .gbtns{display:flex;gap:10px;margin-top:12px}
+#gate .gbtns .btn{flex:1;justify-content:center}
+#gate .gnote{font-size:12px;color:#9C2F26;margin:8px 0 0;min-height:16px}
+#gate .btn[disabled]{opacity:.45;cursor:not-allowed}
+.lastwho{font-size:12.5px;color:#4B5563;background:#F1ECE1;border:1px solid rgba(17,26,32,.08);border-radius:10px;padding:9px 12px;margin:10px 0 0;line-height:1.9}
+.lastwho b{color:#111A20}
+.linkbtn{border:0;background:none;color:#0F5F5C;font:inherit;font-weight:700;cursor:pointer;padding:0 4px;text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gcard">
+    <div class="ghead"><div class="gk">使用前必读</div><h2 id="gateTitle">用户协议与隐私说明</h2></div>
+    <div class="gbody">
+      <p><b>1. 工具性质。</b>“电商罗盘”是电子商务专业的课程实践项目，依据 26 条核心岗位 JD 和公开调研数据，给出方向排序、能力差距和 12 周行动清单。结果只作方向参考，匹配度不是成功率，也不构成就业、升学或收入承诺。</p>
+      <p><b>2. 数据存在哪里。</b>所有作答、报告和计划只保存在你当前设备的浏览器本地（localStorage / sessionStorage），不会上传到服务器，也不会被其他扫码的人看到。清除浏览器数据或更换设备后，记录无法恢复。</p>
+      <p><b>3. 姓名和学号后四位。</b>只用于在同一台设备上区分不同使用者的记录，不做身份核验，也不对外展示。请填写本人信息，不要冒用他人姓名和学号。</p>
+      <p><b>4. 共用设备。</b>如果手机或电脑是多人共用，换人前请点“换一位使用者”，避免下一位看到上一位的作答和报告。</p>
+      <p><b>5. 使用规范。</b>本工具免费用于课程学习和个人职业规划；不得用于售卖、伪造报告、冒用他人身份或侵犯他人隐私。引用报告中的数据请注明来源。</p>
+      <p><b>6. 同意方式。</b>勾选下方选项并点击“同意并进入”，即表示你已阅读并同意本说明；不同意请直接关闭页面。</p>
+      <p style="color:#6B7480;font-size:11.5px">更新日期：2026-12-03</p>
+    </div>
+    <div class="gfoot">
+      <label class="gcheck"><input type="checkbox" id="gateAgree"><span>我已阅读并同意《用户协议》和《隐私说明》，并知悉数据只保存在本机。</span></label>
+      <div class="gbtns">
+        <button class="btn" id="gateEnter" disabled onclick="acceptGate()">同意并进入</button>
+        <button class="btn ghost" onclick="declineGate()">不同意</button>
+      </div>
+      <p class="gnote" id="gateNote"></p>
+    </div>
+  </div>
+</div>
+<div class="wrap" id="app"></div>
+<script>
+/* ---------- 使用前协议 ---------- */
+var GATE_KEY = 'luopan-consent-v1';
+function gateAccepted(){ try{ return sessionStorage.getItem(GATE_KEY) === '1'; }catch(e){ return false; } }
+function acceptGate(){
+  try{ sessionStorage.setItem(GATE_KEY, '1'); }catch(e){}
+  var g = document.getElementById('gate');
+  if(g) g.style.display = 'none';
+  document.body.style.overflow = '';
+}
+function declineGate(){
+  var n = document.getElementById('gateNote');
+  if(n) n.textContent = '需要勾选并同意后才能使用本工具；你可以直接关闭页面。';
+}
+function initGate(){
+  var g = document.getElementById('gate');
+  if(!g) return;
+  if(gateAccepted()){ g.style.display = 'none'; document.body.style.overflow = ''; return; }
+  document.body.style.overflow = 'hidden';
+  var cb = document.getElementById('gateAgree');
+  var btn = document.getElementById('gateEnter');
+  if(cb && btn){ cb.addEventListener('change', function(){ btn.disabled = !cb.checked; }); }
+}
+
+const DIMS = [
+  {k:'ops',    n:'平台运营'},
+  {k:'content',n:'内容营销'},
+  {k:'data',   n:'数据分析'},
+  {k:'cross',  n:'跨境语言'},
+  {k:'product',n:'产品'},
+  {k:'tech',   n:'技术'}
+];
+const DIRS = {
+  yunying:{
+    name:'平台运营', tag:'把货卖出去的人',
+    jobs:'运营助理、店铺运营、类目运营、店长',
+    salary:'4.5–8K（助理）',
+    cert:'1+X 网店运营推广、电子商务师',
+    reason:'你喜欢把一件事从 0 推到成交，愿意对结果负责；平台运营每天面对的正是选品、活动、流量和转化。',
+    skills:[['ops',5],['data',3],['content',2]],
+    plan:[
+      ['第 1–2 周','开一家真实店铺（或用校园代运营代替），完成 20 个 SKU 上架','店铺截图 + 上架清单'],
+      ['第 3–4 周','做一次竞品与选品分析，对比 10 个竞品的价格、卖点、评价','1 页选品对比表'],
+      ['第 5–6 周','策划一次站内活动（满减 / 套餐），记录曝光、点击、转化','活动复盘 1 页'],
+      ['第 7–8 周','用生意参谋或后台数据做一次流量结构分析','流量拆解图'],
+      ['第 9–10 周','写一份 3 个月运营计划：目标、动作、预算','运营计划书'],
+      ['第 11–12 周','把以上整理成作品集：背景、动作、数据、复盘','PDF 作品集']
+    ]
+  },
+  kuajing:{
+    name:'跨境电商', tag:'把货卖到海外的人',
+    jobs:'亚马逊 / Shopee / TikTok Shop 运营、独立站运营',
+    salary:'5–10K；头部 30K+',
+    cert:'CET-4 起步、CET-6 优先、1+X 跨境 B2B',
+    reason:'你愿意面对海外用户和时差，英语不是障碍而是工具；跨境的壁垒在细节，适合愿意抠细节的人。',
+    skills:[['cross',5],['ops',3],['data',2]],
+    plan:[
+      ['第 1–2 周','过 CET-4 / CET-6 词汇关，每天 50 词','一次模考分数'],
+      ['第 3–4 周','用卖家精灵 / Helium10 试用，选 1 个品类做 20 个竞品分析','竞品分析表'],
+      ['第 5–6 周','写 10 条英文 Listing（标题 / 五点 / 描述）','Listing 文档'],
+      ['第 7–8 周','学 PPC 基础，做一份广告投放模拟表（预算 / 关键词 / ACoS）','投放模拟表'],
+      ['第 9–10 周','了解合规：认证、知识产权、税务','合规清单'],
+      ['第 11–12 周','整理成跨境运营作品集','PDF 作品集']
+    ]
+  },
+  data:{
+    name:'数据分析', tag:'用数字讲清楚业务的人',
+    jobs:'数据分析师、商业分析师、用户研究',
+    salary:'8–15K（一线初级，参考）',
+    cert:'CDA（可选）；作品集比证书重要',
+    reason:'你习惯先看数据再下结论，愿意把问题拆成指标；数据分析的门槛是工具，天花板是业务理解。',
+    skills:[['data',5],['ops',2],['product',1]],
+    plan:[
+      ['第 1–2 周','用 Excel 做一次复购 / 漏斗分析','1 页分析报告'],
+      ['第 3–4 周','学 SQL 基础（select / join / group by），刷 30 题','SQL 题单'],
+      ['第 5–6 周','用 Python / pandas 分析一个公开数据集','notebook'],
+      ['第 7–8 周','做一次 A/B 实验设计与结果解读','1 页实验报告'],
+      ['第 9–10 周','用 BI 工具做一张业务看板','看板截图'],
+      ['第 11–12 周','整理 2 个端到端项目成作品集','PDF 作品集']
+    ]
+  },
+  product:{
+    name:'产品 / 产品运营', tag:'把模糊需求变成方案的人',
+    jobs:'产品助理、产品运营、用户运营',
+    salary:'8–15K（参考）',
+    cert:'Figma / Axure；PMP 工作后再考',
+    reason:'你更愿意对结果负责，喜欢把模糊需求拆成可执行方案；产品岗的核心不是画原型，是判断。',
+    skills:[['product',5],['data',3],['content',1]],
+    plan:[
+      ['第 1–2 周','选一个校园痛点，做 10 人访谈','访谈记录'],
+      ['第 3–4 周','写 1 份 PRD：背景、目标、功能、指标','PRD 文档'],
+      ['第 5–6 周','用 Figma 做 8 屏可交互原型','原型链接'],
+      ['第 7–8 周','找 5 人做可用性测试，记录卡点','测试记录'],
+      ['第 9–10 周','做一次需求优先级排序（RICE）','优先级表'],
+      ['第 11–12 周','整理成产品作品集','PDF 作品集']
+    ]
+  },
+  content:{
+    name:'数字营销 / 内容', tag:'会讲故事的人',
+    jobs:'新媒体运营、短视频编导、直播运营',
+    salary:'5–10K',
+    cert:'剪映 / PR、蝉妈妈；账号数据比证书重要',
+    reason:'你对内容敏感，愿意持续输出；内容岗的护城河是账号数据和网感，不是证书。',
+    skills:[['content',5],['ops',2],['data',1]],
+    plan:[
+      ['第 1–2 周','定一个垂直账号（校园 / 好物 / 知识），发 5 条','账号链接'],
+      ['第 3–4 周','拆 20 条爆款，建选题库','选题库'],
+      ['第 5–6 周','连续 14 天日更，记录播放与涨粉','数据表'],
+      ['第 7–8 周','做一次 2 小时直播，记录场观与转化','直播复盘'],
+      ['第 9–10 周','按数据砍掉低效选题，重做 3 条','新版内容'],
+      ['第 11–12 周','整理账号数据成作品集','PDF 作品集']
+    ]
+  },
+  dev:{
+    name:'开发', tag:'把想法做出来的人',
+    jobs:'前端、Java / 后端、测试开发',
+    salary:'10–20K（参考）',
+    cert:'2 个项目 + GitHub；考研则准备 408',
+    reason:'你愿意钻研工具和逻辑，看到问题想自己动手做出来；开发的路慢，但每一步都可验证。',
+    skills:[['tech',5],['data',2],['product',1]],
+    plan:[
+      ['第 1–2 周','HTML / CSS / JS 基础，做 1 个静态页','页面链接'],
+      ['第 3–4 周','学 Git，把代码传到 GitHub','仓库链接'],
+      ['第 5–6 周','做一个完整小项目（待办 / 记账）','可运行项目'],
+      ['第 7–8 周','学数据库与接口，给项目加后端','接口文档'],
+      ['第 9–10 周','读一个开源项目，提 1 个 PR','PR 链接'],
+      ['第 11–12 周','整理 2 个项目 + README 成作品集','GitHub 主页']
+    ]
+  },
+  supply:{
+    name:'供应链 / 物流', tag:'把效率算出来的人',
+    jobs:'采购、库存计划、仓储、物流专员',
+    salary:'6–10K（参考）',
+    cert:'Excel / ERP；物流实习',
+    reason:'你喜欢把复杂流程理清楚，愿意在幕后把效率做出来；供应链不显眼，但每一分钱都算得出来。',
+    skills:[['ops',3],['data',3],['product',1]],
+    plan:[
+      ['第 1–2 周','学 Excel 数据透视与常用函数','练习表'],
+      ['第 3–4 周','做一次库存周转测算','测算表'],
+      ['第 5–6 周','了解 WMS / TMS 的基本流程','流程笔记'],
+      ['第 7–8 周','做一次采购比价与谈判模拟','比价表'],
+      ['第 9–10 周','找一份物流 / 供应链实习','实习证明'],
+      ['第 11–12 周','整理成 1 份供应链优化方案','方案 PDF']
+    ]
+  },
+  finance:{
+    name:'银行 / 金融', tag:'在体系里积累专业的人',
+    jobs:'柜员、客户经理、证券经纪、金融科技',
+    salary:'6–12K（参考）',
+    cert:'银行 / 证券 / 基金从业',
+    reason:'你偏好稳定与规则，愿意在体系内积累客户与专业；金融的门槛是证书与笔试，路径清晰。',
+    skills:[['data',3],['ops',2],['content',1]],
+    plan:[
+      ['第 1–2 周','了解银行 / 证券校招时间线','时间表'],
+      ['第 3–4 周','考银行从业或证券从业','成绩单'],
+      ['第 5–6 周','做一份金融产品对比分析','对比表'],
+      ['第 7–8 周','找银行暑期实习','实习证明'],
+      ['第 9–10 周','准备 EPI / 行测笔试','模考分数'],
+      ['第 11–12 周','模拟面试 + 简历','简历 1.0']
+    ]
+  },
+  gov:{
+    name:'公务员 / 事业单位', tag:'用考试换确定性的人',
+    jobs:'税务、商务、市场监管、数据局',
+    salary:'按地区与层级',
+    cert:'电子商务类单列；部分岗位要求六级 500+',
+    reason:'你看重稳定与公共价值；电商类在税务等系统是单列专业，选岗有优势。',
+    skills:[['data',2],['ops',1],['content',1]],
+    plan:[
+      ['第 1–2 周','查专业目录与目标岗位','岗位清单'],
+      ['第 3–4 周','行测模块突破（资料分析 / 判断）','正确率记录'],
+      ['第 5–6 周','申论基础与素材积累','素材本'],
+      ['第 7–8 周','每周一套真题，记录正确率','真题记录'],
+      ['第 9–10 周','选岗与报名材料','报名表'],
+      ['第 11–12 周','模拟面试 / 体能准备','模拟评分']
+    ]
+  }
+};
+const CERTS = [
+  ['CET-4','全方向（跨境硬门槛）','大一','25–50 元/次'],
+  ['CET-6','跨境、外企、考研、考公','大二','25–50 元/次'],
+  ['计算机二级','全方向','大一','80–150 元'],
+  ['1+X 网店运营推广','平台运营','大二','院校组织，数百元'],
+  ['1+X 跨境电商 B2B 数据运营','跨境电商','大三','院校组织'],
+  ['CDA 数据分析师（Level I）','数据分析','大三','1000–3000 元'],
+  ['教师资格证','教育、考编','大三','笔试约 70 元/科']
+];
+const KAOYAN = [
+  ['120100','管理科学与工程（学硕）','101 / 201 / 303（部分 301）/ 专业课'],
+  ['025400','国际商务（专硕）','101 / 204 / 396 / 434'],
+  ['025200','应用统计（专硕）','101 / 204 / 303 / 432'],
+  ['085405','软件工程（专硕）','101 / 204 / 302 / 408'],
+  ['125604','物流工程与管理（专硕）','199 / 204'],
+  ['125300','会计（专硕）','199 / 204']
+];
+const RES = {"yunying": [{"t": "【零基础入门】22天学会电商运营（已完结）", "p": "B站", "u": "https://www.bilibili.com/video/BV14A411K79A/", "d": "系统化的电商运营入门系列（已完结），适合零基础了解运营全流程"}, {"t": "【抖店运营】抖店新手无货源七天起店1500单的玩法，不补单不货损起店的保姆级教程！", "p": "B站", "u": "https://www.bilibili.com/video/BV1Zrxr61EBY/", "d": "抖店店铺从0到1实操起店教程，可作为店长岗位实战参考"}, {"t": "抖音搜索：电商运营入门", "p": "抖音(搜索)", "u": "https://www.douyin.com/search/%E7%94%B5%E5%95%86%E8%BF%90%E8%90%A5%E5%85%A5%E9%97%A8", "d": "抖音站内电商运营入门相关视频聚合，具体视频链接未被搜索引擎收录，使用搜索入口"}, {"t": "Shopify Tutorial for Beginners (Full Tutorial) - Create A Professional Online Store", "p": "YouTube", "u": "https://www.youtube.com/watch?v=ACqrKzY-j-s", "d": "英文closest：Shopify 店铺搭建与日常运营全流程"}], "kuajing": [{"t": "亚马逊FBA运营系列教程，零基础亚马逊跨境电商运营教程合集（纯干货，超详细）", "p": "B站", "u": "https://www.bilibili.com/video/BV1uiQ6YAEA5/", "d": "UP主“长空频道”，播放量超200万，覆盖FBA全流程，跨境电商入门必看"}, {"t": "【2026跨境电商全网官方最新版】shopee虾皮跨境电商开店运营零基础教程！", "p": "B站", "u": "https://www.bilibili.com/video/BV1vis66TEYQ/", "d": "UP主“杰森说跨境电商”，覆盖Shopee开店、选品与运营"}, {"t": "【2026 美区 TK 实战教学】从起号到出单，运营 + 避坑全拆解（马诚功第1课）", "p": "B站", "u": "https://www.bilibili.com/video/BV11nVQ6oEUz/", "d": "TikTok Shop 美区运营实战课程，从起号到出单"}, {"t": "FREE Amazon FBA Course | COMPLETE Step by Step Tutorial For Beginners", "p": "YouTube", "u": "https://www.youtube.com/watch?v=mCqh9sV3hm8", "d": "7位数卖家 Travis Marziani 的免费完整课程，涵盖选品、Listing、PPC 广告"}], "data": [{"t": "全网最良心的【数据分析自学课程】它来啦！必备的Excel/SQL/Tableau/Python|求职|简历面试|产品|大厂分析报告制作、戴师兄数据分析入门免费课", "p": "B站", "u": "https://www.bilibili.com/video/BV1ZM4y1u7uF/", "d": "UP主“戴戴戴师兄”，播放量超600万，数据分析求职与技能一站式入门"}, {"t": "聊聊我的职业|数据分析师是干什么的？带你了解数据分析师的日常工作~", "p": "B站", "u": "https://www.bilibili.com/video/BV14v411672i/", "d": "从就业方向角度了解数据分析师的日常工作与职业路径"}, {"t": "互联网大厂之商业分析", "p": "B站", "u": "https://www.bilibili.com/video/BV1a64y127Hi/", "d": "商业分析方向系统课程，适合了解大厂商业分析岗位"}, {"t": "Become a Data Analyst in 6 Months!", "p": "YouTube", "u": "https://www.youtube.com/watch?v=U370LRU1u_8", "d": "英文数据分析师6个月学习路线，含技能、项目、求职与面试准备"}], "product": [{"t": "【B站首发】2023最新产品经理入门基础课程视频（全48集）", "p": "B站", "u": "https://www.bilibili.com/video/BV1kv4y1W7SQ/", "d": "UP主“黑马产品经理”，播放量80万+，产品经理入门经典系统课"}, {"t": "产品经理零基础入门（一）岗位和能力要求", "p": "B站", "u": "https://www.bilibili.com/video/BV1sP4y1P7nK/", "d": "从就业方向讲清产品经理岗位定位与能力模型"}, {"t": "抖音搜索：产品经理入门", "p": "抖音(搜索)", "u": "https://www.douyin.com/search/%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86%E5%85%A5%E9%97%A8", "d": "抖音站内产品经理入门相关视频聚合，使用搜索入口"}, {"t": "The ABCs of Product Management (Productboard)", "p": "YouTube", "u": "https://www.youtube.com/watch?v=RGZspSPKOzc", "d": "英文closest：产品经理用户需求/策略/路线图核心技能"}], "dev": [{"t": "前端Web开发HTML5+CSS3+移动web视频教程，前端web入门首选黑马程序员", "p": "B站", "u": "https://www.bilibili.com/video/BV1kM4y127Li/", "d": "UP主“黑马程序员”，播放量400万+，前端开发入门首选教程"}, {"t": "JavaWeb后端 全网最详细的视频教程", "p": "B站", "u": "https://www.bilibili.com/video/BV1C64y1S7ay/", "d": "Java Web 后端方向系统教程，适合了解后端开发岗位技能"}, {"t": "抖音搜索：前后端开发入门", "p": "抖音(搜索)", "u": "https://www.douyin.com/search/%E5%89%8D%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8", "d": "抖音站内前后端开发入门相关视频聚合，使用搜索入口"}, {"t": "Full Stack Web Development for Beginners - Full Course (freeCodeCamp)", "p": "YouTube", "u": "https://www.youtube.com/watch?v=nu_pCVPKzTk", "d": "全栈开发入门：HTML/CSS/JS/Node/MongoDB"}], "content": [{"t": "【新媒体运营300集自学教程】小红书运营/涨粉/变现/求职就业!自媒体直播电商运营/抖音短视频剪辑拍摄，视频号账号搭建+文案写作+数据分析", "p": "B站", "u": "https://www.bilibili.com/video/BV14B2QB3EEj/", "d": "UP主“哔里哔里运营”，播放量140万+，覆盖新媒体与直播电商运营全链路"}, {"t": "2026年直播运营零基础入门课，小白转行新媒体运营全流程干货或者从0开始运营 基础知识都在这了", "p": "B站", "u": "https://www.bilibili.com/video/BV11jWw6kExw/", "d": "面向转行者的直播运营零基础入门课"}, {"t": "抖音搜索：直播运营教程", "p": "抖音(搜索)", "u": "https://www.douyin.com/search/%E7%9B%B4%E6%92%AD%E8%BF%90%E8%90%A5%E6%95%99%E7%A8%8B", "d": "抖音站内直播运营相关视频聚合，使用搜索入口"}, {"t": "Digital Marketing Full Course 2026 - Simplilearn", "p": "YouTube", "u": "https://www.youtube.com/watch?v=BZLUEKnMfIY", "d": "英文closest：数字营销全课程（SEO/社媒/广告/内容）"}], "supply": [{"t": "《供应链管理》第一讲-供应链管理导论", "p": "B站", "u": "https://www.bilibili.com/video/BV1sd4y137Gs/", "d": "UP主“陈鹏宇老师”，供应链管理原理系统课程"}, {"t": "本硕211帅小伙介绍供应链管理流程，帮助小白了解供应链物流工作||供应链中有哪些岗位？", "p": "B站", "u": "https://www.bilibili.com/video/BV1sG4y1H74D/", "d": "从就业方向角度介绍供应链物流岗位与工作内容"}, {"t": "抖音搜索：供应链管理入门", "p": "抖音(搜索)", "u": "https://www.douyin.com/search/%E4%BE%9B%E5%BA%94%E9%93%BE%E7%AE%A1%E7%90%86%E5%85%A5%E9%97%A8", "d": "抖音站内供应链管理入门相关视频聚合，使用搜索入口"}, {"t": "Supply Chain Full Course for Beginners - Intellipaat", "p": "YouTube", "u": "https://www.youtube.com/watch?v=j8cAlTW_FC8", "d": "英文closest：供应链管理全课程"}], "finance": [{"t": "【银行招聘考试】银行笔试-综合知识|金融学+经济学+管理学+营销学+会计学+法律|附带讲义", "p": "B站", "u": "https://www.bilibili.com/video/BV1FFM16JEwL/", "d": "UP主“雅姐讲职考”，播放量25万+，银行招聘综合知识系统课"}, {"t": "银行笔试考前3小时突击课", "p": "B站", "u": "https://www.bilibili.com/video/BV1VN4y1R7do/", "d": "UP主“司老师儿”，播放量近50万，适合考前快速梳理"}, {"t": "抖音搜索：银行校招就业", "p": "抖音(搜索)", "u": "https://www.douyin.com/search/%E9%93%B6%E8%A1%8C%E6%A0%A1%E6%8B%9B%E5%B0%B1%E4%B8%9A", "d": "抖音站内银行校招与就业相关视频聚合，使用搜索入口"}, {"t": "如何在一年内学完大学4年的金融学课程！金融学入门《货币金融学》第1章", "p": "YouTube", "u": "https://www.youtube.com/watch?v=YbAoy_oIPzU", "d": "中文金融学/银行体系入门"}], "gov": [{"t": "【B站最全】2027年公务员考试系统课程完整版 | 考公基础学习网课 | 行测+申论合集精讲 | 国考、省考", "p": "B站", "u": "https://www.bilibili.com/video/BV15yxMeKELY/", "d": "播放量超1300万，行测+申论系统精讲，适合了解考公就业方向"}, {"t": "结构化面试速成秘籍分享，适用结构化面试、公务员面试、事业单位面试、省考面试", "p": "B站", "u": "https://www.bilibili.com/video/BV12udNYqEYu/", "d": "UP主“公考吐曹”，播放量55万，覆盖公务员与事业单位面试"}, {"t": "抖音搜索：公务员备考", "p": "抖音(搜索)", "u": "https://www.douyin.com/search/%E5%85%AC%E5%8A%A1%E5%91%98%E5%A4%87%E8%80%83", "d": "抖音站内公务员备考相关视频聚合，使用搜索入口"}, {"t": "YouTube 搜索：公务员 事业单位 就业方向 岗位介绍 报考指南", "p": "YouTube", "u": "https://www.youtube.com/results?search_query=%E5%85%AC%E5%8A%A1%E5%91%98%20%E4%BA%8B%E4%B8%9A%E5%8D%95%E4%BD%8D%20%E5%B0%B1%E4%B8%9A%E6%96%B9%E5%90%91%20%E5%B2%97%E4%BD%8D%E4%BB%8B%E7%BB%8D%20%E6%8A%A5%E8%80%83%E6%8C%87%E5%8D%97", "d": "搜索入口"}], "excel": [{"t": "【B站强推】2026最新版Excel零基础入门到精通全套教程，覆盖Excel函数 | 数据透视表 | 数据处理 | 数据分析全套课程", "p": "B站", "u": "https://www.bilibili.com/video/BV1TwEJ6EEpw/", "d": "UP主“Max极客菌”，播放量110万+，Excel 数据分析全套教程"}, {"t": "Excel 分类汇总，数据分析必会功能", "p": "B站", "u": "https://www.bilibili.com/video/BV1NJ41137bp/", "d": "UP主“大雄pande”，播放量52万+，单点突破分类汇总技能"}, {"t": "抖音搜索：Excel数据分析教程", "p": "抖音(搜索)", "u": "https://www.douyin.com/search/Excel%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E6%95%99%E7%A8%8B", "d": "抖音站内 Excel 数据分析相关视频聚合，使用搜索入口"}], "sql": [{"t": "【全85集】MySQL数据分析零基础小白必看！MySQL数据库基础教程，SQL数据库快速入门！", "p": "B站", "u": "https://www.bilibili.com/video/BV1wa15BoEDQ/", "d": "UP主“数解万物”，播放量150万+，SQL/MySQL 零基础入门"}, {"t": "【狂神说Java】MySQL最新教程通俗易懂", "p": "B站", "u": "https://www.bilibili.com/video/BV1NJ411J79W/", "d": "UP主“遇见狂神说”，播放量150万+，讲解通俗易懂"}, {"t": "抖音搜索：SQL入门教程", "p": "抖音(搜索)", "u": "https://www.douyin.com/search/SQL%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B", "d": "抖音站内 SQL 入门相关视频聚合，使用搜索入口"}], "python": [{"t": "Pandas数据分析从入门到实战", "p": "B站", "u": "https://www.bilibili.com/video/BV1UJ411A7Fs/", "d": "UP主“蚂蚁学Python”，播放量110万+，Pandas 数据分析实战"}, {"t": "【全69集】Python数据分析零基础入门到实战教程，由浅入深讲解", "p": "B站", "u": "https://www.bilibili.com/video/BV1Ap1Mz8EC8/", "d": "UP主“佩恩的数分课堂”，Python 数据分析系统入门"}, {"t": "抖音搜索：Python数据分析", "p": "抖音(搜索)", "u": "https://www.douyin.com/search/Python%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90", "d": "抖音站内 Python 数据分析相关视频聚合，使用搜索入口"}], "listing": [{"t": "亚马逊跨境电商运营教程｜第7篇：Listing编写与主图制作实操", "p": "B站", "u": "https://www.bilibili.com/video/BV1dnaw6EEfP/", "d": "UP主“知易聊亚马逊”，Listing 编写与主图制作实操讲解"}, {"t": "【吃透亚马逊运营+广告逻辑】国内多家跨境企业内部培训课程，适合全阶段Amazon从业者，无私分享", "p": "B站", "u": "https://www.bilibili.com/video/BV1XMvseTETD/", "d": "播放量78万+，重点覆盖广告逻辑与运营策略"}, {"t": "[Beginner Tutorial] Amazon PPC - Getting Started", "p": "YouTube", "u": "https://www.youtube.com/watch?v=lTeCtSd5ieA", "d": "My Amazon Guy（Steven Pope）出品，新手 Amazon PPC 广告入门教程"}], "video": [{"t": "剪映教程最新，强推！自学一口气学会剪映专业版从入门到精通，电脑版视频剪辑教程", "p": "B站", "u": "https://www.bilibili.com/video/BV1hS4y1N7Gs/", "d": "播放量560万+，剪映专业版从入门到精通"}, {"t": "pr教程 从零开始学剪辑 新手入门实用版（视频剪辑教程）", "p": "B站", "u": "https://www.bilibili.com/video/BV12MqYYTEx9/", "d": "PR 剪辑新手入门实用教程"}, {"t": "抖音搜索：剪映教程", "p": "抖音(搜索)", "u": "https://www.douyin.com/search/%E5%89%AA%E6%98%A0%E6%95%99%E7%A8%8B", "d": "抖音站内剪映剪辑相关视频聚合，使用搜索入口"}], "prd": [{"t": "产品经理零基础入门（二）需求分析课程（全35集）", "p": "B站", "u": "https://www.bilibili.com/video/BV1Ui4y1f7LG/", "d": "UP主“黑马产品经理”，播放量19万+，需求分析系统课程"}, {"t": "秒懂 Axure 9 零基础入门 | 全套 | 学完找个工作不是问题", "p": "B站", "u": "https://www.bilibili.com/video/BV1hU4y1L77u/", "d": "UP主“傻老师的秘密基地”，播放量43万+，Axure 原型设计入门"}, {"t": "抖音搜索：Axure原型设计教程", "p": "抖音(搜索)", "u": "https://www.douyin.com/search/Axure%E5%8E%9F%E5%9E%8B%E8%AE%BE%E8%AE%A1%E6%95%99%E7%A8%8B", "d": "抖音站内 Axure 原型设计相关视频聚合，使用搜索入口"}], "front": [{"t": "前端Web开发HTML5+CSS3+移动web视频教程，前端web入门首选黑马程序员", "p": "B站", "u": "https://www.bilibili.com/video/BV1kM4y127Li/", "d": "UP主“黑马程序员”，播放量400万+，HTML+CSS 前端入门首选"}, {"t": "黑马程序员前端JavaScript入门到精通全套视频教程，javascript核心进阶ES6语法、API、js高级等基础知识和实战教程", "p": "B站", "u": "https://www.bilibili.com/video/BV1Y84y1L7Nn/", "d": "播放量780万+，JavaScript 从入门到精通"}, {"t": "抖音搜索：前端入门教程", "p": "抖音(搜索)", "u": "https://www.douyin.com/search/%E5%89%8D%E7%AB%AF%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B", "d": "抖音站内前端入门相关视频聚合，使用搜索入口"}], "epi": [{"t": "2027银行秋招笔试-行测EPI+综合知识+英语-考点专项班-银行招聘考试-备考网课-视频课程", "p": "B站", "u": "https://www.bilibili.com/video/BV1b7Yr6mExu/", "d": "覆盖银行秋招 EPI 行测、综合知识与英语考点"}, {"t": "银行笔试考前3小时突击课", "p": "B站", "u": "https://www.bilibili.com/video/BV1VN4y1R7do/", "d": "UP主“司老师儿”，播放量近50万，银行笔试 EPI 考前突击"}, {"t": "抖音搜索：银行秋招EPI笔试", "p": "抖音(搜索)", "u": "https://www.douyin.com/search/%E9%93%B6%E8%A1%8C%E7%A7%8B%E6%8B%9BEPI%E7%AC%94%E8%AF%95", "d": "抖音站内银行秋招 EPI 笔试相关视频聚合，使用搜索入口"}], "cet4": [{"t": "大学英语四级全程备考课", "p": "B站", "u": "https://www.bilibili.com/video/BV1oYiDBbEsb/", "d": "四大题型全覆盖，零基础系统备考，高校E学资源库推荐"}, {"t": "新东方孙老师四级阅读基础", "p": "B站", "u": "https://www.bilibili.com/video/BV1A84y1t7cf/", "d": "阅读专项精讲，适合基础薄弱者"}], "cet6": [{"t": "英语六级考试全套视频课（听力/阅读/翻译/写作/单词）", "p": "B站", "u": "https://www.bilibili.com/video/av52554306/", "d": "旧版av链接，内容完整，全套精讲"}, {"t": "B站搜索：六级系统班", "p": "B站(搜索)", "u": "https://search.bilibili.com/all?keyword=CET-6%20%E5%A4%A7%E5%AD%A6%E8%8B%B1%E8%AF%AD%E5%85%AD%E7%BA%A7%20%E5%A4%87%E8%80%83", "d": "可筛选瑞斯拜、烤鸭TV等UP主六级课程"}]};
+let CALIB = {"meta": {"version": "v1.2", "date": "2026-12-02", "jd_count": 26, "expert_count": 0, "source": "26 条核心正式岗（网络采集 + 截图整理）", "note": "R 由 26 条核心正式岗的 6 维提及率平滑后换算（提及率=(提及数+1)/(JD数+2)，R=1+3.5×相对提及率）；W 为 9 个方向平均 R 归一化。数据方向 2 条，仍偏低。", "direction_counts": {"kuajing": 5, "yunying": 3, "content": 3, "product": 2, "supply": 2, "dev": 2, "finance": 3, "data": 1, "gov": 3}}, "R": {"kuajing": [4.5, 3.3, 4.5, 4.5, 3.3, 1.6], "yunying": [4.5, 3.6, 3.6, 1.9, 2.8, 1.9], "content": [4.5, 4.5, 2.8, 1.9, 1.9, 1.9], "product": [3.3, 2.2, 3.3, 2.2, 4.5, 2.2], "supply": [4.5, 2.2, 4.5, 2.2, 2.2, 3.3], "dev": [2.2, 2.2, 3.3, 2.2, 2.2, 4.5], "finance": [4.5, 2.2, 3.3, 2.2, 2.2, 2.2], "data": [2.8, 2.8, 4.5, 2.8, 2.8, 4.5], "gov": [1.9, 4.5, 4.5, 1.9, 1.9, 1.9]}, "W": {"ops": 0.199, "content": 0.168, "data": 0.209, "cross": 0.133, "product": 0.145, "tech": 0.146}};
+const JDS = [
+  {d:['yunying'], t:'电商管培生（应届生正式岗）', org:'西安聚优拓科技发展有限公司', city:'西安', type:'校招',
+   duties:['导师带教轮岗电商运营、商品供应链、客户运营、数据分析等模块','轮岗结束后按个人意愿选方向深耕，独立负责项目','全程参与真实项目与活动策划，不是打杂岗'],
+   reqs:['全日制本科应届毕业生，电子商务专业优先','会基础 Office，对电商有兴趣、愿意主动学习','无经验可投；逻辑清晰、沟通顺畅、执行力强'],
+   dims:['ops','data']},
+  {d:['kuajing'], t:'跨境电商运营（亚马逊 / 美客多 / Noon）', type:'校招',
+   duties:['负责店铺全链路运营：市场调研、选品、Listing 撰写优化、价格与库存管控、差评与账号风险维护','挖掘竞品趋势与差异化卖点，自主输出营销方案并落地','参与平台活动与广告投放，定期做数据复盘','对接美工与策划，制作主图、A+ 页面，对销量、转化与利润负责'],
+   reqs:['全日制本科应届，重点本科优先；国贸、电商、外语专业优先','CET-4 以上，CET-6 优先，能读英文产品资料','熟练 Excel（常用函数、透视表），能从数据中挖掘业务问题','愿意长期深耕跨境电商'],
+   dims:['cross','ops','data']},
+  {d:['kuajing'], t:'亚马逊运营（US 站点）', type:'社招',
+   duties:['负责美国站运营，熟悉平台规则、工具与报表','白帽正规打法，0-1 打造精品爆款，重推老产品','站内 CPC 与站外营销提升转化，维护链接与店铺安全','对不理想的 Listing 给出处理方案，制定分阶段策略'],
+   reqs:['专科以上，英语四级以上；有推爆品经验尤佳','1 年以上亚马逊 US 站点运营经验','熟练账号操作与工具，具备市场分析、营销推广能力','熟练 Excel / Word 及数据分析工具'],
+   dims:['cross','ops','data']},
+  {d:['kuajing'], t:'亚马逊精品开发 / 选品（JD 片段）', type:'社招',
+   duties:[],
+   reqs:['大专以上，英语四级以上','1 年以上精品开发经验，熟悉五金工具、户外庭院、酒店大件类优先','了解外贸 B2C 与 Amazon 平台政策','具备产品分析开发与谈判技巧，能从供应商处取得有竞争力的价格'],
+   dims:['cross','product']},
+  {d:['kuajing'], t:'TikTok / 跨境电商运营（实习）', type:'实习',
+   duties:[],
+   reqs:['在校大学生或应届生，经验不限，对跨境电商 TikTok 运营感兴趣','有电商、新媒体、短视频运营或剪辑经验优先','学习与执行力强，细心有责任心，配合团队','对数据敏感，愿意长期从事'],
+   dims:['cross','content','data']},
+  {d:['kuajing'], t:'跨境电商助理（英语读写）', type:'经验不限',
+   duties:[],
+   reqs:['良好英语读写能力，能读英文资料、写简单商务邮件','对跨境电商有浓厚兴趣，学习能力强，细致有责任心','熟练 Office，具备数据分析意识','沟通协调好，能适应快节奏团队协作'],
+   dims:['cross','ops','data']},
+  {d:['content'], t:'视频号直播中控 / 海外达人运营', type:'0 经验可投',
+   duties:['视频号达人直播跟播，担任中控 / 场控，把控直播节奏','协助对接北美、欧洲、澳新、日韩海外达人，参与直播策划、直播间优化与选品','监控直播间流量、转化率、成交数据，整理报表并协助复盘','熟悉平台规则、积累网感，学习直播全链路；可接受海外时差弹性排班，公司安排调休'],
+   reqs:['0 经验可投，应届 / 转行小白均可，无专业限制，一对一师徒带教','网感好，常刷视频号、抖音，有看播购物经验优先','学习与执行力强，愿意深耕直播运营','合作主播均为海外华人，无需外语；能接受单休与弹性作息'],
+   dims:['content','ops','data']},
+  {d:['content'], t:'珠宝直播实习（主播 / 直播运营 / 新媒体拍剪）', type:'实习',
+   duties:['主播：出镜讲解黄金镶嵌饰品，互动引导成交；配合对脚本、试戴与复盘；参与短视频出镜','直播运营：场控、弹幕互动、链接上下架与数据记录；协助策划脚本、活动福利与排期；整理数据复盘；账号基础维护与素材整理','拍剪：完成短视频拍摄、剪辑、字幕与调色，产出抖音 / 小红书内容'],
+   reqs:['播音主持、表演、新媒体专业优先；镜头感好、表达自然、开朗亲和；无直播经验可培训珠宝知识与话术','新媒体 / 电商专业优先，对抖音直播感兴趣，细心有耐心、反应快、执行力强'],
+   dims:['content']},
+  {d:['content'], t:'品牌推广 / KOL 达人营销', org:'苏州一起更好科技有限公司', city:'苏州',
+   duties:['负责品牌各渠道推广与营销','基于用户分析拓展 KOL 达人资源，筛选优质达人并维护关系','修改达人脚本、审核推文与评论维护，优化传播文案'],
+   reqs:['本科以上，新闻传播、公关、广告、中文专业优先','文字功底好，擅长文案撰写、编辑与校对，无错别字与语法错误','对 PR 有浓厚兴趣，了解基本流程，关注行业动态；有实习经验优先'],
+   dims:['content']},
+  {d:['yunying'], t:'拼多多店铺整体运营', type:'接受无国内电商经验 · 可居家办公',
+   duties:['负责拼多多店铺整体运营管理，推动店铺增长','策划商品展示与推广活动，做好日常营销，提升业绩','分析运营数据，优化策略，提高转化与活跃','协调资源，对接平台规则与政策'],
+   reqs:['善于沟通，能按时完成任务并主动反馈','有团队合作意识，能快速融入','学习能力强，愿意掌握运营技能','对电商有兴趣，愿意长期投入'],
+   dims:['ops','data']},
+  {d:['yunying'], t:'电商运营基础岗（JD 片段）',
+   duties:[],
+   reqs:['本科以上','较好的沟通能力','会基础办公软件','对电商工作有热情'],
+   dims:['ops']},
+  {d:['yunying'], t:'电商客户成功（销售与客户拓展）', type:'社招',
+   duties:['通过电商平台及网络渠道开展销售与客户拓展','维护线上资源与客户关系，推动销售目标达成','收集市场信息，优化线上销售策略','协同团队完成销售流程支持；上六休一，12:00–22:00'],
+   reqs:['沟通能力强，有服务意识，能高效响应','积极主动，适应快节奏线上销售','具备基本的数据整理与分析能力','有责任心'],
+   dims:['ops','data']},
+  {d:['yunying'], t:'淘宝店铺运营托管销售（网销）',
+   duties:['公司提供精准客户资源，通过阿里旺旺、微信洽谈，达成淘宝店铺托管服务','提升淘宝知识与销售技能','维护意向与成交客户，做二次开发','收集整理客户需求，按月完成销售任务'],
+   reqs:['打字熟练，语言组织能力强','喜欢销售、愿意挑战高薪，抗压','活泼开朗、乐观向上','有电商代运营网销经验优先'],
+   dims:['ops']},
+  {d:['product'], t:'产品运营助理', org:'西安悦新程信息科技有限公司',
+   duties:['协助主管做产品运维与团队管理，前期带薪跟学','与商户沟通，协助处理用户问题','依据团队情况制定培训计划并组织实施','接受无经验，全程有人带，不定时带薪培训'],
+   reqs:['经验不限，18–26 岁，阳光开朗，擅沟通、肯学习，愿从基础做起','有团队合作意识，性格外向','有责任心、积极主动、敢挑战；退伍军人、擅长策划者优先'],
+   dims:['product']},
+  {d:['supply'], t:'生鲜 / 百货品类招商管理', type:'社招',
+   duties:['独立负责生鲜水果、百货等品类招商与管理','做市场调研分析，推动新老产品上线销售，帮助品类优化','获取商品市场信息，与供货商谈判争取价格，关注价格变化并调整策略','负责供货商到货、对账与结算'],
+   reqs:['本科以上，有相关经验；冻品果蔬方向需了解质量分级与价格','有商超招商经验、社区业务或生鲜电商经验优先','熟悉商品甄选，市场反应敏锐，对供应商有把控力','沟通好，有商务谈判经验，抗压'],
+   dims:['ops','data','product']},
+  {d:['supply'], t:'选品开发 / 供应链管理', type:'社招',
+   duties:['统筹选品开发，从内部研讨、打样、发货跟单到链接图片与卖点交付','通过竞品结构、关键词趋势、用户评价判断细分赛道，以销量、广告投入、最终毛利三项预判做决策','对接工厂打样、验样、改模，主导价格、MOQ、账期谈判，跟进生产排期、验货、发货与头程'],
+   reqs:['有产品开发经验，独立负责过一条产品线或类目的完整经历','熟练使用选品与数据工具，能测算成本结构（采购、佣金、广告、退货损耗到毛利）','有供应链谈判与打样跟单经验'],
+   dims:['product','data','ops']},
+  {d:['supply'], t:'云仓销售（TO B）', type:'社招',
+   duties:['拓展并转化有云仓需求的电商客户（公司提供资源），分析客户需求','搭建并培养销售团队，确保策略执行','负责客户需求沟通、合同签订、项目落地与业绩达成'],
+   reqs:['有云仓业务经验者优先；有电商、物流、云仓 TO B 经验优先','市场与大客户开发、营销谈判能力强','有责任心、积极乐观、吃苦耐劳、沟通强','大专以上；7.5 小时/天，周末双休，五险一金'],
+   dims:['ops','data']},
+  {d:['kuajing'], t:'电商运营（应届 · 海外平台）', org:'签约公司：深圳慧通商务有限公司或其全资子公司', type:'校招 · 2027 届 · 截止 2026.12.31',
+   duties:['负责海外电商运营，开展海外电商平台华为店铺的活动及新品运营','负责商品在海外平台的新品上市与活动大促，整合资源达成店铺关键指标','持续精细化运营，提升各平台 / 各产品流量与转化，拉通财税法仓配服等周边领域协同'],
+   reqs:['2027 届本科或硕士应届生','良好的团队合作精神和服务意识，学习、沟通能力强，执行力及抗压能力强','具备活动策划和数据分析能力优先','英语可作为工作语言优先，考虑全球小语种专业','对电商感兴趣，对品牌有相关认知和了解'],
+   dims:['cross','ops','data']},
+  {d:['yunying'], t:'电商运营支持 / 客户成功（JD 片段）',
+   duties:['处理客户问题，输出操作指引与话术，降低使用门槛、提升满意度','建立问题记录与跟踪机制，未解决事项持续跟进，定期复盘共性问题并提出流程优化'],
+   reqs:['2 年以上互联网运营经验，市场营销、传播、工商管理专业优先','熟练 PPT 与基础设计，能用 Figma / Canva / PS 独立产出海报','沟通清晰、响应及时、服务意识强，可同时对接多个销售','条理性好，能多线并行管理优先级','加分：直播电商 / 短视频 / 数字人经历；销售支持、客户成功、运营设计经验；FAQ 知识库与 SOP 经验'],
+   dims:['ops','content','data']},
+  {d:['data'], t:'数据分析实习生', type:'实习 · 2026–2027 届 · 截止 2026.12.31',
+   duties:['协助团队进行数据的收集、整理与初步分析，支持业务决策','参与构建和维护数据报表，确保数据的准确性和时效性','支持 AB 测试等实验的设计、实施及结果分析','与产品、运营等部门沟通，明确数据需求，优化数据流程','根据业务需求，提出数据驱动的优化建议并推动实施'],
+   reqs:['本科及以上学历，统计学、计算机科学、信息技术或相关专业优先','熟练掌握 SQL，具备基本的数据分析能力和统计知识','良好的逻辑思维能力和问题解决能力，能够独立完成数据分析任务','具备良好的沟通技巧，能够清晰地表达数据分析结果及见解'],
+   dims:['data','ops']},
+  {d:['yunying'], t:'金马正编管培生（盒马鲜生 · 前置仓轮岗）', org:'盒马鲜生', type:'校招 · 24–27 届',
+   duties:['专注培养熟悉一线营运全链路的人才，在前置仓门店各岗位全链路轮岗','建立生鲜商品认知，接近用户，以第一视角解决用户需求','在轮岗中承担服务、团队协作与带教任务，锻炼学习、沟通与领导力'],
+   reqs:['本科及以上，物流、供应链管理、电子商务、工商管理、食品科学与工程等相关专业优先','仅限 24 届–27 届毕业生投递','有学生干部、励志奖学金等相关经历者优先','熟悉办公软件，热爱零售行业，服务意识、团队合作与沟通学习能力强'],
+   dims:['ops','data']},
+  {d:['data'], t:'数据分析师（实习 · 教育测评）', city:'西安', type:'实习 · 100–150 元/天 · 每周到岗 4 天',
+   duties:['数据分析平台使用维护、基础数据导入','数据的清洗、整理及分析','同报告撰写人及学校对接，沟通协调报告事宜','报告撰写及检查'],
+   reqs:['教育学、社会学、数学、统计学、经济学等相关专业本科及以上学历','具有良好的研究能力、数据分析和文字撰写能力，以及沟通能力','具有独立开展工作的能力，同时有良好的团队合作精神','熟练操作 Office 办公软件等'],
+   dims:['data','ops']},
+  {d:['data'], t:'数据运营（出海广告方向）', org:'西安艾诺亚网络科技有限公司', city:'西安', type:'经验不限 · 投放数据支持',
+   duties:['日常对接内外部沟通：对接投放、商务、渠道、财务，同步投放异常、消耗问题与反馈需求，做好信息同步、问题登记与进度跟进','投放数据监测与报表：每日拉取消耗、转化、留存等数据，监控波动与异常掉量 / 超耗，按时输出日报、周报，整理基础台账','基础运营执行：配合团队完成账户、渠道、项目的基础运营支撑，信息录入、台账维护、素材 / 账户信息核对与归档','渠道与平台对账：按月 / 按周期核对广告平台账单、渠道消耗数据，交叉校验差异，整理对账明细与差异记录，同步财务闭环','数据整理、清洗、汇总，按模板整理数据并标注异常，协助投放 / 商业化团队做基础复盘','完成上级安排的其他出海运营相关支持工作'],
+   reqs:['不要求广告投放、运营相关经验，愿意从头培养','基础 Excel 熟练（vlookup、数据透视表），对数字敏感、细心耐心，对数据差错敏感','具备基础英文阅读能力，能看懂海外广告平台后台字段、报表即可，不要求流利口语','责任心强、执行力好、沟通顺畅，能稳定跟进重复性、流程化工作，遇到数据异常主动反馈','有出海、广告、互联网、电商相关实习加分','做事有条理，擅长台账、记录、跟进，适合稳定做基础数据运营支撑'],
+   dims:['data','ops']},
+  {d:['product'], t:'产品经理实习生（每日瑜伽）', org:'西安瑜乐文化科技股份有限公司', city:'西安', type:'实习 · 大二大三 · ≥1 个月',
+   duties:['协助产品经理完成产品需求收集、整理和提炼','协助产品经理完成需求文档撰写，负责产品原型设计','与研发、测试、UI、市场团队沟通对接，推进产品执行','完成上级交办的其他任务'],
+   reqs:['逻辑思维能力过关','对互联网产品有一定的理解和敏锐度，了解产品设计','对互联网和 AI 重度使用者优先，喜欢运动的同学优先','大二大三同学均可，可实习时间不低于 1 个月，需到场办公，不提供食宿'],
+   dims:['product']},
+  {d:['product'], t:'产品经理实习生（小熊博望 · C 端）', org:'小熊博望', type:'实习 · C 端产品',
+   duties:['设计和优化初级产品，确保符合市场需求和用户体验','参与产品开发过程，确保产品功能和设计满足目标用户需求','对产品进行持续跟踪和改进，提高用户满意度','与团队成员紧密合作，确保产品按时完成并上线'],
+   reqs:['具备良好的沟通能力和团队合作精神','能够独立思考和解决问题','对产品设计和用户体验有深刻理解','能够快速适应变化，对新技术和新业务模式持开放态度'],
+   dims:['product']}
+];
+const DIM_NAME = {}; DIMS.forEach(function(x){ DIM_NAME[x.k] = x.n; });
+const JD_ROWS = [{"id": 1, "name": "跨境产品开发（五金/户外/酒店大件）", "org": "某跨境公司", "type": "正式", "dir": "跨境电商", "dims": [1, 0, 1, 1, 1, 0], "handle": "计入R", "note": "选品、开发、成本测算"}, {"id": 2, "name": "跨境电商运营（亚马逊/美客多/Noon）", "org": "某跨境公司", "type": "正式", "dir": "跨境电商", "dims": [1, 1, 1, 1, 1, 0], "handle": "计入R", "note": "全链路：选品/Listing/广告/复盘"}, {"id": 3, "name": "电商管培生（轮岗）", "org": "某电商公司", "type": "正式", "dir": "平台运营", "dims": [1, 0, 1, 0, 0, 0], "handle": "计入R", "note": "运营/供应链/客户/数据轮岗"}, {"id": 4, "name": "推广营销 / KOL", "org": "某品牌", "type": "正式", "dir": "数字营销/内容", "dims": [1, 1, 0, 0, 0, 0], "handle": "计入R", "note": "达人、脚本、推文、传播"}, {"id": 5, "name": "客户成功 / 线上销售", "org": "某电商服务商", "type": "销售", "dir": "平台运营", "dims": [1, 0, 1, 0, 0, 0], "handle": "不计入", "note": "销售属性，单独放"}, {"id": 6, "name": "主播实习生（珠宝）", "org": "某珠宝直播", "type": "实习", "dir": "数字营销/内容", "dims": [0, 1, 0, 0, 0, 0], "handle": "不计入", "note": "实习；出镜/讲解"}, {"id": 7, "name": "直播运营实习生", "org": "某直播公司", "type": "实习", "dir": "数字营销/内容", "dims": [1, 1, 1, 0, 0, 0], "handle": "不计入", "note": "实习；场控/脚本/数据"}, {"id": 8, "name": "新媒体拍剪实习生", "org": "某 MCN", "type": "实习", "dir": "数字营销/内容", "dims": [0, 1, 0, 0, 0, 0], "handle": "不计入", "note": "实习；拍摄/剪辑"}, {"id": 9, "name": "拼多多整体运营", "org": "某电商公司", "type": "低门槛", "dir": "平台运营", "dims": [1, 1, 1, 0, 0, 0], "handle": "不计入", "note": "接受无经验/居家办公"}, {"id": 10, "name": "选品开发 / 产品线", "org": "某跨境公司", "type": "正式", "dir": "跨境电商", "dims": [1, 0, 1, 1, 1, 0], "handle": "计入R", "note": "竞品、关键词、成本、供应链"}, {"id": 11, "name": "产品运营协助主管", "org": "某科技公司", "type": "正式", "dir": "产品/产品运营", "dims": [1, 0, 0, 0, 1, 0], "handle": "计入R", "note": "运营支持，不是产品经理"}, {"id": 12, "name": "客户支持 / 运营", "org": "某 SaaS", "type": "正式", "dir": "平台运营", "dims": [1, 1, 0, 0, 1, 0], "handle": "计入R", "note": "PPT/Figma、FAQ/SOP"}, {"id": 13, "name": "云仓销售（团队搭建）", "org": "某云仓", "type": "销售", "dir": "供应链/物流", "dims": [1, 0, 0, 0, 0, 0], "handle": "不计入", "note": "销售岗"}, {"id": 14, "name": "淘宝代运营销售", "org": "某代运营", "type": "销售", "dir": "平台运营", "dims": [1, 0, 0, 0, 0, 0], "handle": "不计入", "note": "销售岗"}, {"id": 15, "name": "云仓 TOB 销售", "org": "某云仓", "type": "销售", "dir": "供应链/物流", "dims": [1, 0, 0, 0, 0, 0], "handle": "不计入", "note": "销售岗"}, {"id": 16, "name": "数据分析实习生", "org": "某互联网", "type": "实习", "dir": "数据分析", "dims": [0, 0, 1, 0, 0, 0], "handle": "不计入", "note": "实习；SQL/报表/AB 测试"}, {"id": 17, "name": "盒马管培生", "org": "盒马", "type": "正式", "dir": "供应链/物流", "dims": [1, 0, 1, 0, 0, 0], "handle": "计入R", "note": "前置仓/仓储轮岗，别看标题"}, {"id": 18, "name": "电商运营（应届）", "org": "某跨境", "type": "正式", "dir": "跨境电商", "dims": [1, 1, 1, 1, 0, 0], "handle": "计入R", "note": "亚马逊/速卖通"}, {"id": 19, "name": "数据分析师（教育/社会学）", "org": "某研究机构", "type": "实习", "dir": "数据分析", "dims": [0, 1, 1, 0, 0, 0], "handle": "不计入", "note": "实习；报告撰写"}, {"id": 20, "name": "数据运营（投放/对账）", "org": "某出海公司", "type": "低门槛", "dir": "数据分析", "dims": [1, 0, 1, 1, 0, 0], "handle": "不计入", "note": "不要求经验"}, {"id": 21, "name": "产品经理实习生（每日瑜伽）", "org": "每日瑜伽", "type": "实习", "dir": "产品", "dims": [0, 0, 0, 0, 1, 0], "handle": "不计入", "note": "实习；需求/原型"}, {"id": 22, "name": "产品经理实习生（小熊博望）", "org": "小熊博望", "type": "实习", "dir": "产品", "dims": [0, 0, 1, 0, 1, 0], "handle": "不计入", "note": "实习；C 端产品"}, {"id": 23, "name": "海外产品经理（2 年+）", "org": "某出海公司", "type": "资深", "dir": "产品", "dims": [1, 0, 1, 1, 1, 0], "handle": "不计入", "note": "2 年经验，要求偏高"}, {"id": 24, "name": "产品经理…实习生（等保/安全）", "org": "某安全公司", "type": "剔除", "dir": "—", "dims": [0, 0, 0, 0, 0, 1], "handle": "剔除", "note": "实为实施/技术支持，不是产品"}, {"id": 25, "name": "前端开发（华为）", "org": "华为", "type": "正式", "dir": "开发", "dims": [0, 0, 0, 0, 0, 1], "handle": "计入R", "note": "HTML/CSS/JS"}, {"id": 26, "name": "前端开发（中软国际，2 年）", "org": "中软国际", "type": "资深", "dir": "开发", "dims": [0, 0, 0, 0, 0, 1], "handle": "不计入", "note": "2 年经验"}, {"id": 27, "name": "金融数据分析师", "org": "某金融科技", "type": "正式", "dir": "银行/金融", "dims": [0, 0, 1, 0, 0, 0], "handle": "计入R", "note": "金融数据项目"}, {"id": 28, "name": "金融实习生（证券）", "org": "开源证券", "type": "实习", "dir": "银行/金融", "dims": [1, 1, 0, 0, 0, 0], "handle": "不计入", "note": "实习；客户资料/资产配置"}, {"id": 29, "name": "开发校招（德科，不限语言）", "org": "德科", "type": "低门槛", "dir": "开发", "dims": [0, 0, 0, 0, 0, 1], "handle": "不计入", "note": "无经验/不限语言"}, {"id": 30, "name": "跨境电商运营（华为/慧通）", "org": "慧通", "type": "正式", "dir": "跨境电商", "dims": [1, 1, 1, 1, 0, 0], "handle": "计入R", "note": "华为店铺活动/新品"}, {"id": 31, "name": "全渠道电商运营助理", "org": "双楼(西安)科技", "type": "正式", "dir": "平台运营", "dims": [1, 1, 1, 0, 0, 0], "handle": "计入R", "note": "2026 应届/4000+/店铺基础运营；来源：西咸人才"}, {"id": 32, "name": "产品助理（文创）", "org": "陕西绒馍馍", "type": "实习", "dir": "产品", "dims": [0, 0, 1, 0, 1, 0], "handle": "不计入", "note": "本科/专业不限/西安；来源：国家大学生就业服务平台"}, {"id": 33, "name": "技术新锐管培生（Java）", "org": "神州数码融信西安", "type": "正式", "dir": "开发", "dims": [0, 0, 1, 0, 0, 1], "handle": "计入R", "note": "本科/Spring/MySQL；来源：国家大学生就业服务平台"}, {"id": 34, "name": "数据分析岗（2027 校招）", "org": "人保健康深圳", "type": "正式", "dir": "数据分析", "dims": [0, 0, 1, 0, 0, 1], "handle": "计入R", "note": "本科/统计/建模；来源：国家大学生就业服务平台"}, {"id": 35, "name": "供应链专员", "org": "花雨驼铃(西安)", "type": "实习", "dir": "供应链/物流", "dims": [1, 0, 1, 1, 0, 0], "handle": "不计入", "note": "2027 届/4-6K/CET4/ERP；来源：国家大学生就业服务平台"}, {"id": 36, "name": "综合柜员（西安）", "org": "光大银行西安分行", "type": "正式", "dir": "银行/金融", "dims": [1, 0, 0, 0, 0, 0], "handle": "计入R", "note": "本科/经济管理；来源：华图转载光大银行公告"}, {"id": 37, "name": "数据类实习生（风控）", "org": "钱海网络(西安)", "type": "实习", "dir": "数据分析", "dims": [0, 0, 1, 0, 0, 0], "handle": "不计入", "note": "本科/Excel/Python；来源：国家大学生就业服务平台"}, {"id": 38, "name": "产品助理（2027 校招）", "org": "北京理工雷科", "type": "正式", "dir": "产品/产品运营", "dims": [0, 0, 1, 0, 1, 0], "handle": "计入R", "note": "硕士/理工科；来源：国家大学生就业服务平台"}, {"id": 39, "name": "一级行政执法员（四）", "org": "西安市碑林区税务局", "type": "正式", "dir": "公务员/事业单位", "dims": [0, 1, 1, 0, 0, 0], "handle": "计入R", "note": "本科/管理类/应届；来源：2027 国考陕西职位表"}, {"id": 40, "name": "测试工程师（实习）", "org": "平安科技", "type": "实习", "dir": "开发", "dims": [0, 0, 0, 0, 0, 1], "handle": "不计入", "note": "本科/计算机/自动化测试；来源：BOSS 截图"}, {"id": 41, "name": "供应链仓储物流实习生", "org": "地平线", "type": "实习", "dir": "供应链/物流", "dims": [1, 0, 1, 0, 0, 0], "handle": "不计入", "note": "本科/ERP/WMS/库存对账；来源：BOSS 截图"}, {"id": 42, "name": "供应链运营（仓储）", "org": "得物 App", "type": "正式", "dir": "供应链/物流", "dims": [1, 0, 1, 0, 0, 1], "handle": "计入R", "note": "25 届校招/8-14K/仓储运营；来源：BOSS 截图"}, {"id": 43, "name": "金融业务培训生（深圳）", "org": "广东华兴银行", "type": "正式", "dir": "银行/金融", "dims": [1, 0, 0, 0, 0, 0], "handle": "计入R", "note": "本科/专业不限/CET4/两年轮岗；来源：BOSS 截图"}, {"id": 44, "name": "国际电商运营实习生", "org": "小米", "type": "实习", "dir": "跨境电商", "dims": [1, 1, 1, 1, 0, 0], "handle": "不计入", "note": "本科/上架/促销/数据报表；来源：BOSS 截图"}, {"id": 45, "name": "数据分析实习生（广告/电商）", "org": "快手", "type": "实习", "dir": "数据分析", "dims": [0, 0, 1, 0, 0, 0], "handle": "不计入", "note": "本科/统计/SQL/Python；来源：BOSS 截图"}, {"id": 46, "name": "内容运营专员", "org": "广东道一信息技术", "type": "正式", "dir": "数字营销/内容", "dims": [1, 1, 0, 0, 0, 0], "handle": "计入R", "note": "本科/短视频/文案/海报；来源：国家大学生就业服务平台"}, {"id": 47, "name": "内容运营", "org": "高途教育科技", "type": "正式", "dir": "数字营销/内容", "dims": [1, 1, 1, 0, 0, 0], "handle": "计入R", "note": "本科/小红书抖音/数据复盘；来源：国家大学生就业服务平台"}, {"id": 48, "name": "一级行政执法员（三）", "org": "西安市莲湖区税务局", "type": "正式", "dir": "公务员/事业单位", "dims": [0, 1, 1, 0, 0, 0], "handle": "计入R", "note": "本科/管理类/应届/女性；来源：2027 国考陕西职位表"}, {"id": 49, "name": "一级行政执法员（四）", "org": "西安市莲湖区税务局", "type": "正式", "dir": "公务员/事业单位", "dims": [0, 1, 1, 0, 0, 0], "handle": "计入R", "note": "本科/管理类/应届/男性；来源：2027 国考陕西职位表"}, {"id": 50, "name": "数据分析实习生（校招）", "org": "卓正机器人", "type": "正式", "dir": "数据分析", "dims": [0, 0, 1, 0, 0, 0], "handle": "计入R", "note": "校招 5-6K/标题含实习，按校招岗处理；来源：BOSS 截图"}, {"id": 51, "name": "数字化运营专员（27 届校招）", "org": "广联达", "type": "正式", "dir": "平台运营", "dims": [1, 1, 1, 0, 0, 0], "handle": "计入R", "note": "7-12K·14薪/用户运营/AI 场景；来源：BOSS 截图"}];
+function jdCardHTML(j, hot){
+  const tags = j.d.map(function(k){ return DIRS[k].name; }).join(' / ');
+  let grid;
+  if(j.duties.length){
+    grid = '<div><i>岗位职责</i><ul>' + j.duties.map(function(x){ return '<li>'+x+'</li>'; }).join('') + '</ul></div>' +
+      '<div><i>任职要求</i><ul>' + j.reqs.map(function(x){ return '<li>'+x+'</li>'; }).join('') + '</ul></div>';
+  } else {
+    grid = '<div style="grid-column:1 / -1"><i>任职要求</i><ul>' + j.reqs.map(function(x){ return '<li>'+x+'</li>'; }).join('') + '</ul></div>';
+  }
+  return '<div class="jd'+(hot ? ' hot' : '')+'">' +
+    '<div class="jdhead"><b>'+j.t+'</b>' +
+      (j.type ? '<span class="jdtype">'+j.type+'</span>' : '') +
+      '<span class="jdtype g">'+tags+'</span></div>' +
+    (j.org ? '<div class="jdmeta">'+j.org+(j.city ? ' · '+j.city : '')+'</div>' : '') +
+    '<div class="jdgrid">'+grid+'</div>' +
+    '<div class="jddims">JD 强调：'+j.dims.map(function(k){ return DIM_NAME[k]; }).join(' · ')+'</div>' +
+  '</div>';
+}
+function jdSection(bestKey){
+  const rel = JDS.filter(function(j){ return j.d.indexOf(bestKey) > -1; });
+  let h = '<section class="sec"><h3>真实岗位 JD 样本</h3><div class="card">' +
+    '<p style="margin:0 0 6px">2026 年 11 月从招聘平台截图整理了 <b>25 个真实岗位</b>，作为展示样本；校准用的是另 26 条核心正式岗（见“方法与数据说明 → 数据台账”），两者不是同一批（28 张截图，其中云仓岗、2027 届电商运营岗、数据运营岗各有两张合并为一条）。岗位名称按 JD 内容归纳；公司与城市只在截图中可见时标注。</p>' +
+    '<p class="note">样本只有 25 条，不代表全行业；这一版只用于对照阅读，<b>没有</b>用来重算上面的岗位要求（R）与权重（W）。</p>';
+  if(rel.length){
+    h += '<div style="margin-top:12px;font-size:13px;font-weight:700">与你最匹配方向的真实 JD（'+DIRS[bestKey].name+' · 前 '+Math.min(3, rel.length)+' 条）</div>' +
+      rel.slice(0,3).map(function(j){ return jdCardHTML(j, true); }).join('');
+  } else {
+    h += '<p class="note" style="margin-top:10px">你当前最匹配的「'+DIRS[bestKey].name+'」在这批样本里没有对应 JD；下面可以看全部 25 条，找相近岗位对照。</p>';
+  }
+  h += '<details style="margin-top:14px"><summary>展开全部 25 条 JD（按方向分组）</summary><div class="details-body">';
+  DIR_KEYS.forEach(function(k){
+    const list = JDS.filter(function(j){ return j.d.indexOf(k) > -1; });
+    if(!list.length) return;
+    h += '<div class="jdgroup">'+DIRS[k].name+' · '+list.length+' 条</div>' +
+      list.map(function(j){ return jdCardHTML(j, false); }).join('');
+  });
+  h += '<p class="note" style="margin-top:12px">按主要方向归类，每条 JD 只出现一次；样本量小，看要求比看数量更有用。</p>' +
+    '</div></details></div></section>';
+  return h;
+}
+
+/* ---------------- report ---------------- */
+
+function csvCell(x){
+  const s = String(x == null ? '' : x);
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function ledgerHTML(){
+  const core = JD_ROWS.filter(function(r){ return r.handle === '计入R'; });
+  const head = '<tr><th>#</th><th>岗位</th><th>类型</th><th>方向</th>' +
+    ['运营','内容','数据','跨境','产品','技术'].map(function(x){ return '<th>'+x+'</th>'; }).join('') +
+    '<th>来源 / 备注</th></tr>';
+  const rows = core.map(function(r){
+    return '<tr><td>'+r.id+'</td><td>'+r.name+'</td><td>'+r.type+'</td><td>'+r.dir+'</td>' +
+      r.dims.map(function(x){ return '<td>'+(x ? '1' : '0')+'</td>'; }).join('') +
+      '<td style="font-size:11px">'+r.note+'</td></tr>';
+  }).join('');
+  const c = {};
+  JD_ROWS.forEach(function(r){ c[r.handle] = (c[r.handle] || 0) + 1; });
+  return '<p class="note">全部 '+JD_ROWS.length+' 条：计入 R '+core.length+' 条，不计入 '+(c['不计入']||0)+' 条，剔除 '+(c['剔除']||0)+' 条。下表是全部计入 R 的样本，6 列为 0/1 打标。</p>' +
+    '<div style="overflow:auto"><table>'+head+rows+'</table></div>' +
+    '<p class="note" style="margin-top:8px"><button class="btn small ghost" onclick="exportJDCSV()">导出 JD 台账 CSV</button>　可下载核对原始表。</p>';
+}
+function rwHTML(){
+  const dirs = Object.keys(R);
+  const head = '<tr><th>方向</th><th>n</th>' +
+    ['运营','内容','数据','跨境','产品','技术'].map(function(x){ return '<th>'+x+' R</th>'; }).join('') + '</tr>';
+  const rows = dirs.map(function(k){
+    const n = JD_ROWS.filter(function(r){ return r.handle === '计入R' && DIR_NAME_KEY[r.dir] === k; }).length;
+    return '<tr><td>'+DIRS[k].name+'</td><td>'+n+'</td>' +
+      R[k].map(function(x){ return '<td>'+x+'</td>'; }).join('') + '</tr>';
+  }).join('');
+  const wrow = '<tr><td>权重 W</td><td>—</td>' +
+    ['ops','content','data','cross','product','tech'].map(function(k){ return '<td>'+W[k].toFixed(3)+'</td>'; }).join('') + '</tr>';
+  return '<p class="note">① 每个方向：统计 6 维提及次数 → 平滑提及率 =（提及数+1）/（JD数+2）→ R = 1 + 3.5 ×（该维提及率 / 该方向最高提及率）。<br>' +
+    '② W：先对每个维度求 9 个方向的平均 R，再归一化。</p>' +
+    '<div style="overflow:auto"><table>'+head+rows+wrow+'</table></div>' +
+    '<p class="note" style="margin-top:8px">样本量：n=1 的方向（数据、内容、考公）置信度低，报告中已标注；扩到每方向 ≥5 条后发布 v1.1。</p>';
+}
+function exportJDCSV(){
+  const head = ['编号','岗位','公司','类型','方向','运营','内容','数据','跨境','产品','技术','处理','备注'];
+  const lines = [head.join(',')].concat(JD_ROWS.map(function(r){
+    return [r.id, r.name, r.org, r.type, r.dir].concat(r.dims).concat([r.handle, r.note]).map(csvCell).join(',');
+  }));
+  const blob = new Blob(['\uFEFF' + lines.join('\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'JD台账-' + new Date().toISOString().slice(0, 10) + '.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+
+
+/* ---------------- requirement matrix: loaded from calibration.json ---------------- */
+let R = CALIB.R;
+let W = CALIB.W;
+const CALIB_KEY = 'luopan-v3-calib';
+function applyCalib(o){ CALIB = o; R = o.R; W = o.W; }
+try{
+  const saved = JSON.parse(localStorage.getItem(CALIB_KEY) || 'null');
+  if(saved && saved.R && saved.W) applyCalib(saved);
+}catch(e){}
+const CERT_URL = {
+  'CET-4':'https://cet.neea.edu.cn/',
+  'CET-6':'https://cet.neea.edu.cn/',
+  '计算机二级':'https://ncre.neea.edu.cn/',
+  '1+X 网店运营推广':'https://vslc.ncb.edu.cn/',
+  '1+X 跨境电商 B2B 数据运营':'https://vslc.ncb.edu.cn/',
+  'CDA 数据分析师（Level I）':'https://www.cda.cn/',
+  '教师资格证':'https://ntce.neea.edu.cn/'
+};
+const KAOYAN_URL = 'https://yz.chsi.com.cn/';
+
+/* ---------------- question bank ---------------- */
+const AB = ['完全没接触','了解一点，没动手','做过 1 次，能完成','独立做过多次，比较熟','能独立负责，有结果'];
+function ab(t, dim, opts){ return {k:'C', dim:dim, t:t, o:opts || AB.slice()}; }
+
+const QS = [
+  /* A. 背景与约束：不参与打分，只影响建议 */
+  {k:'A', t:'你现在大几？', o:[['大一',{}],['大二',{}],['大三',{}],['大四',{}]]},
+  {k:'A', t:'你目前的规划更接近哪一种？', o:[['直接就业',{}],['考研',{}],['考公 / 考编',{gov:2}],['还没想好',{}]]},
+  {k:'A', t:'你每周能投入多少时间做项目？', o:[['3 小时以内',{}],['3–6 小时',{}],['6–10 小时',{}],['10 小时以上',{}]]},
+  {k:'A', t:'你现在最卡住的是哪一步？', o:[['不知道选哪个方向',{}],['知道方向，但没技能',{}],['有技能，但没项目',{}],['有项目，但不会讲',{}],['快毕业了，还没准备',{}]]},
+  {k:'A', t:'毕业后你想去哪类城市？', o:[['一线城市',{kuajing:1,data:1}],['新一线 / 省会',{yunying:1}],['回家乡',{gov:2,finance:1}],['去感兴趣的城市',{}]]},
+
+  /* B. 兴趣与价值：CIP 的“自我知识” */
+  {k:'B', t:'社团要办一场招新，你最想负责哪一块？', o:[['定主题、写文案',{content:2,yunying:1}],['做海报、剪视频',{content:3}],['拉赞助、对接场地',{yunying:1,supply:2}],['排流程、盯现场',{yunying:2,product:1}],['算预算、做复盘',{product:2,data:1}]]},
+  {k:'B', t:'小组作业里，你更常做哪种角色？', o:[['定目标、分工',{product:2,yunying:1}],['拆任务、跟进度',{product:1,supply:2}],['找数据、做分析',{data:3}],['做 PPT、讲汇报',{content:2,product:1}],['对外沟通、拉资源',{yunying:2,supply:1}]]},
+  {k:'B', t:'面对陌生人，你通常？', o:[['主动聊，不怕被拒绝',{yunying:2}],['看情况',{}],['尽量回避',{data:1,dev:1}]]},
+  {k:'B', t:'如果两个实习同时给你 offer，你更想去哪个？', o:[['创业公司，事情多、变化快，可能一人干三样',{yunying:2,content:1}],['大公司，流程清楚、分工明确，稳定',{gov:1,finance:1}],['小团队，时间自由，可以自己安排',{content:1,product:1}]]},
+  {k:'B', t:'遇到一个没做过的新任务，你通常先做什么？', o:[['先找数据或案例，看清楚再动手',{data:2}],['凭感觉先做一个版本',{content:1}],['问做过的人，照着经验做',{yunying:1}],['先做个小样试试，再改',{product:1}]]},
+  {k:'B', t:'需要出差、倒时差，你能接受吗？', o:[['可以，想去看看',{kuajing:2}],['偶尔可以',{kuajing:1}],['不太想',{}]]},
+  {k:'B', t:'考公 / 考编，在你的计划里吗？', o:[['是，优先考虑',{gov:3}],['在考虑',{gov:1}],['不考',{}]]},
+
+  /* C. 能力：BARS 行为锚定，6 维 × 2 题 */
+  ab('在课程项目、社团或实习里，你有没有独立把一件事从 0 推到落地？', 'ops', [
+    '完全没接触','没做过，但愿意学','参与过，只负责一小块','独立做过 1 次，完成上线','独立做过多次，能复盘带人']),
+  ab('给你一张模拟的后台数据图（曝光/点击/转化/客单），你能判断哪个环节异常吗？', 'ops', [
+    '没看过后台数据','没看过，但愿意学','能读出四个数，判断不出问题','能定位环节，说出 1 个原因','能提 2–3 个假设并验证']),
+  ab('你有没有连续 2 周发过内容（朋友圈、社团号、个人号都算）？', 'content', [
+    '没发过','没发过，但愿意试','发过几条，没坚持','连续发过 2 周–1 个月','连续 3 个月以上，有爆款']),
+  ab('给你一个卖点，你能写出 3 条可拍的 15 秒脚本吗？', 'content', [
+    '没写过脚本','没写过，但愿意学','能套模板写 3 条','能按不同人群写 3 条','写过并拍出来，有数据']),
+  ab('Excel 的透视表、VLOOKUP、同环比，你做过哪一步？', 'data', [
+    '完全不会','不会，但愿意学','会排序筛选，不会透视表','会透视表、VLOOKUP、同环比','能搭自动更新的分析表']),
+  ab('给你一份销售表，你能说出“为什么复购低”吗？', 'data', [
+    '看不懂表','没做过，但愿意学','能算出销售额 / 订单 / 复购率','能提出 1–2 个原因假设','能设计验证方案并结论']),
+  ab('英文 Listing 或海外后台，你接触过吗？', 'cross', [
+    '没接触','没接触，但愿意学','能在指导下上架 / 改 Listing','能独立上架、看后台','能独立处理广告 / 客服 / 合规']),
+  ab('读一份英文平台政策，你能列出对店铺的影响吗？', 'cross', [
+    '没读过','没读过，但愿意试','能读懂大意，列 1 条影响','能列 2 条并说明依据','能据此调整策略']),
+  ab('课程作业或社团里，你写过含时间、分工、预算的方案吗？', 'product', [
+    '没写过','没写过，但愿意学','写过含时间、分工的方案','写过含预算、风险预案的方案','方案落地并复盘']),
+  ab('你能把一个需求拆成功能清单，并排出先后顺序吗？', 'product', [
+    '没做过','没做过，但愿意学','能用“必须有 / 最好有”分两档','能用 RICE 或成本收益排序','排完并跟开发 / 设计落地']),
+  ab('你能独立做出一个能运行的小工具或小页面吗？', 'tech', [
+    '没写过代码','没写过，但愿意学','跟着教程做过 1 个','独立做过 1 个能运行的','做过多个，或有用户在用']),
+  ab('看到报错信息，你能自己定位并解决吗？', 'tech', [
+    '看到报错就卡住','会卡住，但愿意学','会复制报错去搜','能定位到文件和逻辑，自己修','能系统排查环境 / 依赖 / 性能']),
+
+  /* D. 方向分支：只在结果接近时追问 */
+  {k:'D', t:'补充：你独立上架过商品或操盘过活动吗？', o:[['没有',{}],['做过一点',{yunying:1}],['做过多次',{yunying:2,product:1}]]},
+  {k:'D', t:'补充：你连续发过 10 条以上内容吗？', o:[['没有',{}],['发过几条',{content:1}],['连续发过一个月',{content:2}]]},
+  {k:'D', t:'补充：你用数据做过一次真实决策吗？', o:[['没有',{}],['做过一次',{data:1}],['做过多次',{data:2}]]},
+  {k:'D', t:'补充：你接触过跨境后台或英文 Listing 吗？', o:[['没有',{}],['看过',{kuajing:1}],['自己操作过',{kuajing:2}]]},
+  {k:'D', t:'补充：你写过 PRD 或做过 3 人以上访谈吗？', o:[['没有',{}],['写过 / 做过一次',{product:1}],['多次',{product:2}]]},
+  {k:'D', t:'补充：你写过代码或做过小工具吗？', o:[['没有',{}],['改过别人的',{dev:1}],['独立做过',{dev:2}]]}
+];
+
+const CORE = QS.filter(q => q.k !== 'D').length;   // 24
+const TOTAL = QS.length;                           // 30
+let IS_DEMO = false;
+
+/* ---------------- stage advice ---------------- */
+const STAGE = {
+  '大一': {name:'探索期',
+    advice:['先做一张“岗位认知卡”','大一最大的问题不是不会，是不知道有哪些岗位','① 打开 BOSS/猎聘，搜“电商运营 / 跨境电商 / 数据分析”，各看 3 条|② 每条抄 3 行：日常做什么、要什么技能、起薪多少|③ 写成 1 页 A4，标出你最想试的 2 个|④ 周末去招聘会或问学长，验证这 2 个是不是真的'],
+    avoid:'不要急着考一堆证、报高价培训班；先把四级、Excel、信息检索拿下。'},
+  '大二': {name:'定向期',
+    advice:['选定 1–2 个方向，各做一件小事','大二最容易“什么都想学、什么都没做成”','① 从运营 / 跨境 / 数据 / 内容里选 2 个，先各花 2 周|② 每个做 1 个小项目：开个店 / 发 10 条内容 / 做 1 次分析|③ 每个项目留 3 个证据：截图、数据、1 页复盘|④ 2 周后二选一，砍掉另一个，别两个都拖着'],
+    avoid:'不要同时铺 5 个方向，也不要为了简历去水实习。'},
+  '大三': {name:'实战期',
+    advice:['拿一段真实项目或实习','大三的分水岭是“有没有真做过”，不是“学过多少”','① 锁定 1 个方向，投 10 家实习，优先能接触真实数据的岗位|② 哪怕小公司也去，重点是“能上手”，不是“公司名气”|③ 每周记 1 次：做了什么、数据变化、学到什么|④ 3 个月后写成 1 页 STAR 复盘，作为简历主项目'],
+    avoid:'不要再堆证书；没有项目，证书救不了简历。'},
+  '大四': {name:'落地期',
+    advice:['把项目讲成 3 分钟故事','大四拼的是表达和匹配，不是再学新东西','① 选 3 个项目，每个按“背景-动作-数据-复盘”写 1 页|② 录 3 分钟视频，找 3 个人听，记下他们没听懂的地方|③ 按反馈改 2 轮，删掉形容词，只留动作和数字|④ 投 20 家，记录每家问到的问题，下次提前准备'],
+    avoid:'不要盲目报班、换简历模板；先把手上项目讲清楚。'}
+};
+const STAGE_FIX = {
+  gov: {
+    '大一': ['先查 3 个考公岗位','大一先知道“考公有哪些岗、要求什么”','① 下载去年国考 / 省考职位表|② 筛“电子商务类”，选 3 个岗位|③ 看专业 / 学历 / 基层年限|④ 写 1 页：这 3 个岗要什么'],
+    '大二': ['确认专业能报，再定考试方向','大二最容易“先买书、后选岗”，顺序反了','① 打 3 个招录电话，确认电子商务能报|② 定 1 个方向：国考税务 / 省考商务 / 事业单位|③ 做 1 套行测真题摸底|④ 按正确率定 12 周计划'],
+    '大三': ['做一套真题，定岗位层级','大三要判断“冲市直还是保县乡”','① 做 1 套国考 / 省考真题|② 记录各模块正确率|③ 查目标岗位近 3 年进面分|④ 定 1 个冲刺岗 + 1 个保底岗'],
+    '大四': ['选岗、报名、面试三件事','大四拼的是信息速度和面试表达','① 公告出来 3 天内筛完岗位|② 报名后每天 1 套行测 + 1 道申论|③ 进面后找 3 人模拟|④ 材料提前 1 周准备']
+  },
+  finance: {
+    '大一': ['先查 3 个金融岗位','金融不是只有柜员，先知道有哪些','① 查银行 / 证券 / 保险校招|② 选 3 个岗位看要求|③ 记录证书 / 笔试 / 实习要求|④ 写 1 页对比'],
+    '大二': ['定 1 个从业证书，先考下来','金融岗看“证书 + 笔试”，大二正好','① 查最近一场银行 / 证券从业|② 报名，定 4 周计划|③ 每天 1 小时刷题|④ 考完把成绩写进简历'],
+    '大三': ['考 1 个证 + 找 1 段金融实习','大三要同时补证书和实习','① 选银行 / 证券 / 保险 1 个方向|② 投 10 家实习|③ 每周记 1 次业务笔记|④ 3 个月写成 1 页复盘'],
+    '大四': ['银行笔试 + 面试两手准备','大四金融岗是“笔试 + 无领导 + 半结构”','① 每天 1 套行测 / EPI|② 准备 3 个行为面试故事|③ 找 3 人模拟无领导|④ 证书 / 成绩单提前备好']
+  }
+};
+const DIR_ADVICE = {  yunying:['先开一家店，哪怕只卖一款','运营岗看的是“能不能把货卖出去”','① 开闲鱼 / 拼多多 / 校园代运营，选 1 个品，别贪多|② 上架 10 个 SKU，自己写标题、主图、价格|③ 每天记曝光-点击-转化，连续 14 天|④ 第 15 天写 1 页复盘：哪个环节最差、改了什么、结果如何'],
+  kuajing:['先把英语和 Listing 拿下','跨境入门第一道门槛是英语读写 + Listing','① 每天 50 词，先坚持 2 周|② 抄 10 条竞品 Listing，拆标题 / 五点 / 图片|③ 改 1 条自己的 Listing，对比改前改后|④ 读 1 份亚马逊政策，列 3 条对店铺的影响'],
+  data:['用 Excel 做一次真正的分析','数据岗入门不看证书，看能不能从表里说出结论','① 找一份公开销售数据（Kaggle / 淘宝 / 学校课题）|② 用 Excel 清洗、做透视表、算复购率|③ 提 3 个“为什么复购低”的原因假设|④ 用数据验证 1 个，输出 1 页结论（图 + 一句话）'],
+  product:['写一份 1 页 PRD','产品岗入门看需求拆解和表达','① 选一个校园痛点：选课 / 二手 / 社团报名|② 访谈 5 个同学，记原话，不写自己的判断|③ 写 1 页 PRD：背景 / 目标 / 功能 / 指标|④ 找 3 个人评审，改 1 版再发'],
+  content:['连续 2 周发 10 条内容','内容岗看账号数据和网感','① 定 1 个垂直主题，别今天美食明天数码|② 写 10 条脚本，拍 / 剪 10 条|③ 连续发 14 天，记播放 / 涨粉 / 完播|④ 第 15 天挑 1 条复盘：为什么好、为什么差'],
+  dev:['做一个能运行的小页面','开发岗看作品，不看“学过”','① 选 1 个小工具：课表 / 记账 / 爬虫|② 用 HTML/JS 或 Python 做出来，先能跑|③ 传到 GitHub，写 README：做什么、怎么用|④ 找 3 个人用，修 3 个 bug'],
+  supply:['用 Excel 做一次库存测算','供应链入门看数据和流程','① 拿一份销量表，按 SKU 汇总|② 算周转率、缺货率、安全库存|③ 提 1 个补货建议：补什么、补多少、什么时候|④ 用 1 页说明能省多少钱或多少天'],
+  finance:['先考银行 / 证券从业','金融入门看证书和笔试','① 查最近一场银行 / 证券从业考试报名时间|② 报名，定 4 周计划|③ 每天 1 小时，刷 2 套真题|④ 考完把成绩和证书写进简历'],
+  gov:['先查专业目录和岗位','考公第一步是选岗，不是刷题','① 下载去年国考 / 省考职位表|② 筛“电子商务类”，选 3 个岗位|③ 看专业 / 学历 / 基层年限 / 备注|④ 打招录电话，确认你的专业能不能报']
+};
+const GAP_ACTION = {
+  ops:['去操盘一次活动','运营能力只能在事上练','① 接下社团一次活动，写目标 / 分工 / 预算|② 活动前定 3 个指标：报名、到场、转化|③ 活动后 24 小时内记数据|④ 写 1 页复盘：哪一步有效、哪一步白做'],
+  content:['连续发 2 周内容','内容能力靠持续输出','① 选 1 个主题，列 10 个选题|② 14 天发 10 条，固定时间发|③ 每条记播放 / 点赞 / 涨粉|④ 挑最好和最差各 1 条，写原因'],
+  data:['做一次 Excel 分析','数据能力靠一次完整分析','① 拿一份销售表，先清洗|② 做透视表：按品类 / 月份 / 渠道|③ 算复购率、客单价、转化率|④ 输出 1 页：发现 1 个问题 + 1 个建议'],
+  cross:['把英语捡起来','跨境门槛是英语','① 每天 50 词，连续 2 周|② 读 10 条英文 Listing，抄 5 个高频表达|③ 读 1 份平台政策，列 3 条影响|④ 用英文写 1 条自己的 Listing'],
+  product:['写一份 1 页 PRD','产品能力靠拆需求','① 选校园痛点，访谈 5 人|② 写背景 / 目标 / 功能 / 指标|③ 画 3 张原型图（手绘也行）|④ 找 3 人评审，改 1 版'],
+  tech:['做一个能运行的东西','技术能力靠作品','① 选 1 个小工具，先做最小版本|② 用低代码 / HTML / Python 实现|③ 传到 GitHub，写 README|④ 找 3 个人用，修 3 个 bug']
+};
+
+/* ---------------- scoring ---------------- */
+const DIR_KEYS = Object.keys(DIRS);
+
+function ability(ans){
+  const out = {};
+  DIMS.forEach(d => {
+    const idxs = [];
+    QS.forEach((q, i) => { if(q.k === 'C' && q.dim === d.k) idxs.push(i); });
+    const vals = idxs.map(i => ans[i] == null ? null : ans[i] + 1).filter(v => v != null);
+    out[d.k] = vals.length ? vals.reduce((a,b) => a+b, 0) / vals.length : 0;
+  });
+  return out;
+}
+function abilityQ(dim){
+  const ids = [];
+  QS.forEach((q, i) => { if(q.k === 'C' && q.dim === dim) ids.push('Q' + (i + 1)); });
+  return ids.join('、');
+}
+
+function preference(ans){
+  const raw = {};
+  DIR_KEYS.forEach(k => raw[k] = 0);
+  ans.forEach((v, i) => {
+    if(v == null) return;
+    const q = QS[i];
+    if(q.k === 'C') return;
+    const w = q.o[v][1] || {};
+    Object.keys(w).forEach(k => { if(raw[k] != null) raw[k] += w[k]; });
+  });
+  const max = Math.max.apply(null, DIR_KEYS.map(k => raw[k]).concat([1]));
+  const p = {};
+  DIR_KEYS.forEach(k => p[k] = raw[k] / max);
+  return p;
+}
+
+function fitScores(A){
+  const out = {};
+  DIR_KEYS.forEach(k => {
+    let num = 0, den = 0;
+    DIMS.forEach((d, j) => {
+      const r = R[k][j], a = A[d.k], w = W[d.k];
+      den += w * r;
+      num += w * r * Math.max(0, r - a);
+    });
+    out[k] = den ? Math.max(0, 1 - num / den) : 0;
+  });
+  return out;
+}
+
+function score(ans){
+  const A = ability(ans);
+  const P = preference(ans);
+  const F = fitScores(A);
+  const M = {};
+  DIR_KEYS.forEach(k => M[k] = 0.6 * F[k] + 0.4 * P[k]);
+  const rank = DIR_KEYS.slice().sort((a,b) => M[b] - M[a]);
+  const gap = M[rank[0]] - M[rank[1]];
+  return {A, P, F, M, rank, gap};
+}
+
+/* ---------------- state：按「姓名 + 学号后四位」隔离 ---------------- */
+const KEY = 'luopan-v3';
+const WHO_KEY = 'luopan-who-v1';
+const app = document.getElementById('app');
+let state = { i:0, ans:new Array(TOTAL).fill(null), phase:'core' };
+let lock = false;
+let WHO = {name:'', last4:''};
+
+function normName(n){ return String(n || '').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12); }
+function escHtml(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function normLast4(n){ return String(n || '').replace(/\D/g, '').slice(0, 4); }
+function whoReady(){ return !!WHO.name && /^\d{4}$/.test(WHO.last4); }
+function whoKey(){ return encodeURIComponent(WHO.name + '#' + WHO.last4); }
+function saveWho(){ try{ if(whoReady()) sessionStorage.setItem(WHO_KEY, JSON.stringify({name:WHO.name, last4:WHO.last4})); }catch(e){} }
+function loadWho(){
+  try{
+    const w = JSON.parse(sessionStorage.getItem(WHO_KEY) || 'null');
+    if(w && w.name && /^\d{4}$/.test(w.last4)) return {name:normName(w.name), last4:w.last4};
+  }catch(e){}
+  return null;
+}
+function clearWho(){ try{ sessionStorage.removeItem(WHO_KEY); }catch(e){} }
+function tabKey(){
+  try{
+    let t = sessionStorage.getItem('luopan-tab');
+    if(!t){ t = 't' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); sessionStorage.setItem('luopan-tab', t); }
+    return t;
+  }catch(e){ return 'tab'; }
+}
+function anonKey(){ return 'anon-' + tabKey(); }
+function stateKey(){ return KEY + '::' + whoKey(); }
+
+function saveState(){ if(!whoReady()) return; try{ localStorage.setItem(stateKey(), JSON.stringify(state)); }catch(e){} }
+function loadState(){
+  if(!whoReady()) return null;
+  try{
+    const s = JSON.parse(localStorage.getItem(stateKey()) || 'null');
+    if(!s || !Array.isArray(s.ans) || s.ans.length !== TOTAL) return null;
+    return s;
+  }catch(e){ return null; }
+}
+function clearState(){ if(!whoReady()) return; try{ localStorage.removeItem(stateKey()); }catch(e){} }
+
+/* ---------------- cover ---------------- */
+function compassSVG(){
+  return '<svg class="compass" viewBox="0 0 120 120" fill="none">' +
+    '<circle cx="60" cy="60" r="52" stroke="#1f6f78" stroke-width="1.2" opacity=".35"/>' +
+    '<circle cx="60" cy="60" r="38" stroke="#1f6f78" stroke-width=".8" opacity=".2"/>' +
+    '<path d="M60 16 L67 55 L60 60 L53 55 Z" fill="#1f6f78"/>' +
+    '<path d="M60 104 L53 65 L60 60 L67 65 Z" fill="#b7791f"/>' +
+    '<circle cx="60" cy="60" r="3.2" fill="#14213d"/>' +
+    '<text x="60" y="12" text-anchor="middle" font-size="8" fill="#6b7280">N</text>' +
+    '<text x="60" y="116" text-anchor="middle" font-size="8" fill="#6b7280">S</text>' +
+    '<text x="8" y="63" text-anchor="middle" font-size="8" fill="#6b7280">W</text>' +
+    '<text x="112" y="63" text-anchor="middle" font-size="8" fill="#6b7280">E</text>' +
+  '</svg>';
+}
+
+function resumeLast(){
+  const n = document.getElementById('whoName'), l = document.getElementById('whoLast4');
+  if(n) n.value = WHO.name;
+  if(l) l.value = WHO.last4;
+  startQuiz(true);
+}
+function switchUser(){
+  WHO = {name:'', last4:''};
+  clearWho();
+  state = { i:0, ans:new Array(TOTAL).fill(null), phase:'core' };
+  IS_DEMO = false;
+  cover();
+}
+function cover(){
+  app.innerHTML = '<section class="cover">' + compassSVG() +
+    '<div class="kicker">电子商务数据深度挖掘 · 课程项目</div>' +
+    '<h1 class="serif">电商罗盘</h1>' +
+    '<p class="sub">提供可执行的建议和计划：<br>选方向 · 补短板 · 这周先做什么</p>' +
+    '<div class="rule"></div>' +
+    '<div class="who">' +
+      '<label>姓名<input id="whoName" maxlength="12" placeholder="张三" autocomplete="off"></label>' +
+      '<label>学号后四位<input id="whoLast4" maxlength="4" inputmode="numeric" placeholder="1234" autocomplete="off"></label>' +
+    '</div>' +
+    (whoReady() ? '<div class="lastwho">本机上次使用者：<b>' + escHtml(WHO.name) + ' · ' + escHtml(WHO.last4) + '</b><button class="linkbtn" onclick="resumeLast()">继续上次</button><button class="linkbtn" onclick="switchUser()">不是本人</button></div>' : '') +
+    '<button class="btn" onclick="startQuiz(false)">开始，拿建议 →</button>' +
+    '<div class="hint">24 道题 · 约 10 分钟 · 依据 26 条真实 JD · 只存本机</div></section>';
+}
+
+function startQuiz(resume){
+  IS_DEMO = false;
+  const nameEl = document.getElementById('whoName');
+  const idEl = document.getElementById('whoLast4');
+  const name = normName(nameEl ? nameEl.value : '');
+  const last4 = normLast4(idEl ? idEl.value : '');
+  if(!name){ alert('先填一下姓名。'); if(nameEl) nameEl.focus(); return; }
+  if(!/^\d{4}$/.test(last4)){ alert('学号后四位要填 4 位数字。'); if(idEl) idEl.focus(); return; }
+  WHO = {name:name, last4:last4};
+  saveWho();
+  const saved = loadState();
+  const done = saved ? saved.ans.filter(function(x){ return x != null; }).length : 0;
+  if(saved && done > 0 && !resume){
+    const goOn = confirm('检测到「' + name + ' · ' + last4 + '」上次答到 ' + done + '/' + TOTAL + '。\n点“确定”继续上次；点“取消”重新开始（会覆盖旧记录）。');
+    if(goOn){ state = saved; }
+    else { clearState(); state = { i:0, ans:new Array(TOTAL).fill(null), phase:'core' }; }
+  } else if(saved && done > 0 && resume){
+    state = saved;
+  } else {
+    clearState();
+    state = { i:0, ans:new Array(TOTAL).fill(null), phase:'core' };
+  }
+  const first = state.ans.findIndex(x => x == null);
+  if(first === -1){ report(); return; }
+  state.i = first;
+  state.phase = first >= CORE ? 'branch' : 'core';
+  if(state.ans.some(function(x){ return x != null; })) saveState();
+  renderQ();
+}
+
+/* ---------------- quiz ---------------- */
+function renderQ(){
+  const i = state.i, q = QS[i];
+  const total = state.phase === 'branch' ? TOTAL : CORE;
+  const pct = Math.round(i / total * 100);
+  let opts = '';
+  if(q.k === 'C'){
+    opts = q.o.map((label, j) =>
+      '<button class="opt ' + (state.ans[i] === j ? 'on' : '') + '" onclick="pick(' + j + ')"><span class="dot"></span>' + label + '</button>'
+    ).join('');
+  } else {
+    opts = q.o.map((o, j) =>
+      '<button class="opt ' + (state.ans[i] === j ? 'on' : '') + '" onclick="pick(' + j + ')"><span class="dot"></span>' + o[0] + '</button>'
+    ).join('');
+  }
+  app.innerHTML =
+    '<div class="topbar"><span>' + (state.phase === 'branch' ? '加答 · ' : '') + '第 ' + (i+1) + ' / ' + total + ' 题</span><span>' + pct + '%</span></div>' +
+    '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="qcard"><div class="qno">Q' + String(i+1).padStart(2,'0') +
+      (q.k === 'C' ? ' · 能力' : (q.k === 'D' ? ' · 补充' : '')) + '</div>' +
+      '<div class="qtext">' + q.t + '</div><div class="opts">' + opts + '</div>' +
+      '<div class="actions"><button class="btn ghost small" onclick="back()" ' + (i === 0 ? 'disabled style="opacity:.4"' : '') + '>← 上一题</button>' +
+      '<span class="tiny">' + (q.k === 'C' ? '按“做到过什么程度”选，不是按“喜不喜欢”选' : '选择后自动进入下一题') + '</span></div></div>';
+}
+
+function pick(j){
+  if(lock) return;
+  lock = true;
+  state.ans[state.i] = j;
+  saveState();
+  renderQ();
+  setTimeout(() => {
+    lock = false;
+    if(state.i < CORE - 1){ state.i++; saveState(); renderQ(); return; }
+    if(state.i === CORE - 1){
+      const pre = score(state.ans);
+      if(pre.gap < 0.05 && state.ans[CORE] == null){
+        state.phase = 'branch'; state.i = CORE; saveState(); renderQ(); return;
+      }
+      report(); return;
+    }
+    if(state.i < TOTAL - 1){ state.i++; saveState(); renderQ(); return; }
+    report();
+  }, 160);
+}
+
+function back(){
+  if(state.i > 0){ state.i--; state.phase = state.i >= CORE ? 'branch' : 'core'; saveState(); renderQ(); }
+}
+
+/* ---------------- radar ---------------- */
+function radarSVG(A){
+  const cx = 120, cy = 122, Rr = 82, n = DIMS.length;
+  function pt(i, r){
+    const a = -Math.PI/2 + i * 2 * Math.PI / n;
+    return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+  }
+  let grid = '';
+  [0.25,0.5,0.75,1].forEach(f => {
+    const ps = []; for(let i=0;i<n;i++){ const p = pt(i, Rr*f); ps.push(p[0].toFixed(1)+','+p[1].toFixed(1)); }
+    grid += '<polygon points="' + ps.join(' ') + '" fill="none" stroke="#dcd6ca" stroke-width="1"/>';
+  });
+  let axes = '';
+  for(let i=0;i<n;i++){ const p = pt(i, Rr); axes += '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#dcd6ca" stroke-width="1"/>'; }
+  const poly = DIMS.map((d,i) => { const p = pt(i, Rr * Math.max(0.05, (A[d.k]-1)/4)); return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ');
+  let labels = '';
+  DIMS.forEach((d,i) => {
+    const p = pt(i, Rr + 17);
+    const anchor = Math.abs(p[0]-cx) < 6 ? 'middle' : (p[0] > cx ? 'start' : 'end');
+    labels += '<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+3).toFixed(1)+'" text-anchor="'+anchor+'" font-size="10.5" fill="#4b5563">'+d.n+'</text>';
+  });
+  return '<svg viewBox="0 0 240 244" width="100%" style="max-width:260px;display:block;margin:0 auto">' +
+    grid + axes + '<polygon points="'+poly+'" fill="rgba(31,111,120,.18)" stroke="#1f6f78" stroke-width="2"/>' +
+    DIMS.map((d,i) => { const p = pt(i, Rr*Math.max(0.05,(A[d.k]-1)/4)); return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3" fill="#1f6f78"/>'; }).join('') +
+    labels + '</svg>';
+}
+
+/* ---------------- plan ---------------- */
+function planKey(k){ return KEY + '-plan-' + k + '::' + (whoReady() ? whoKey() : anonKey()); }
+function loadPlan(k){ try{ return JSON.parse(localStorage.getItem(planKey(k)) || '[]'); }catch(e){ return []; } }
+function togglePlan(k, idx, el){
+  let d = loadPlan(k);
+  if(el.checked){ if(d.indexOf(idx) === -1) d.push(idx); } else { d = d.filter(x => x !== idx); }
+  try{ localStorage.setItem(planKey(k), JSON.stringify(d)); }catch(e){}
+  const row = el.closest('.check'); if(row) row.classList.toggle('done', el.checked);
+  const c = document.getElementById('planCount'); if(c) c.textContent = d.length + ' / 6';
+}
+
+/* ---------------- calibration import ---------------- */
+const DIR_NAME_KEY = {
+  '平台运营':'yunying','跨境电商':'kuajing','数据分析':'data','产品/产品运营':'product',
+  '数字营销/内容':'content','开发':'dev','供应链/物流':'supply','银行/金融':'finance','公务员/事业单位':'gov'
+};
+
+function csvLine(line){
+  const out = []; let cur = ''; let q = false;
+  for(let i=0;i<line.length;i++){
+    const c = line[i];
+    if(q){
+      if(c === '"'){ if(line[i+1] === '"'){ cur += '"'; i++; } else { q = false; } }
+      else { cur += c; }
+    } else {
+      if(c === '"'){ q = true; }
+      else if(c === ','){ out.push(cur); cur = ''; }
+      else { cur += c; }
+    }
+  }
+  out.push(cur);
+  return out;
+}
+function parseCSV(text){
+  const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(function(l){ return l.trim().length; });
+  if(lines.length < 2) throw new Error('CSV 至少要有表头和 1 行数据');
+  const head = csvLine(lines.shift()).map(function(s){ return s.trim(); });
+  const pos = function(n){ return head.indexOf(n); };
+  const di = pos('方向'), hi = pos('处理');
+  const dims = ['运营','内容','数据','跨境','产品','技术'].map(pos);
+  if(di < 0 || dims.some(function(i){ return i < 0; })) throw new Error('表头缺少：方向 / 运营 / 内容 / 数据 / 跨境 / 产品 / 技术');
+  return lines.map(function(l){
+    const c = csvLine(l).map(function(s){ return s.trim(); });
+    return {dir:c[di], dims:dims.map(function(i){ return Number(c[i]) ? 1 : 0; }), handle:hi >= 0 ? ((c[hi] || '计入R').replace(/\s/g, '')) : '计入R'};
+  });
+}
+
+function computeCalib(rows){
+  const by = {};
+  rows.forEach(function(r){
+    if(r.handle !== '计入R') return;
+    const k = DIR_NAME_KEY[r.dir];
+    if(!k) return;
+    (by[k] = by[k] || []).push(r.dims);
+  });
+  const missing = Object.keys(DIR_NAME_KEY).filter(function(n){ return !by[DIR_NAME_KEY[n]]; });
+  if(missing.length) throw new Error('缺少方向：' + missing.join('、'));
+  const R2 = {}, counts = {};
+  Object.keys(by).forEach(function(k){
+    const items = by[k], n = items.length;
+    const sums = [0,0,0,0,0,0];
+    items.forEach(function(d){ for(let i=0;i<6;i++) sums[i] += d[i]; });
+    const rates = sums.map(function(s){ return (s + 1) / (n + 2); });
+    const mx = Math.max.apply(null, rates);
+    R2[k] = rates.map(function(x){ return Math.round((1 + 3.5 * x / mx) * 10) / 10; });
+    counts[k] = n;
+  });
+  const mean = [];
+  for(let i=0;i<6;i++){
+    let s = 0;
+    Object.keys(R2).forEach(function(k){ s += R2[k][i]; });
+    mean.push(s / Object.keys(R2).length);
+  }
+  const tot = mean.reduce(function(a,b){ return a+b; }, 0);
+  const W2 = {};
+  ['ops','content','data','cross','product','tech'].forEach(function(k,i){
+    W2[k] = Math.round(mean[i] / tot * 1000) / 1000;
+  });
+  return {
+    meta:{version:'local', date:new Date().toISOString().slice(0,10), jd_count:rows.filter(function(r){ return r.handle === '计入R'; }).length, source:'本地导入 CSV', direction_counts:counts},
+    R:R2, W:W2
+  };
+}
+
+function importCSV(input){
+  const f = input.files && input.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      const rows = parseCSV(String(e.target.result));
+      const o = computeCalib(rows);
+      applyCalib(o);
+      localStorage.setItem(CALIB_KEY, JSON.stringify(o));
+      const answered = state.ans ? state.ans.filter(function(x){ return x != null; }).length : 0;
+      if(answered >= CORE){
+        alert('已更新：' + o.meta.jd_count + ' 条计入 R。报告已重算。');
+        report();
+      } else {
+        alert('已更新：' + o.meta.jd_count + ' 条计入 R。完成 24 题后生效。');
+      }
+    }catch(err){
+      alert('导入失败：' + err.message);
+    }
+  };
+  reader.readAsText(f, 'utf-8');
+}
+function resetCalib(){
+  localStorage.removeItem(CALIB_KEY);
+  location.reload();
+}
+
+/* ---------------- 建议「怎么做」：支持 ①…|②… 分步 ---------------- */
+function howHTML(s){
+  const parts = (Array.isArray(s) ? s : String(s).split('|').map(function(x){ return x.trim(); }).filter(Boolean))
+    .map(function(p){ return String(p).replace(/^[①②③④⑤⑥⑦⑧⑨⑩]\s*/, ''); });
+  if(parts.length <= 1) return parts[0] || '';
+  return '<ol class="howlist">' + parts.map(function(p){ return '<li>'+p+'</li>'; }).join('') + '</ol>';
+}
+
+/* ---------------- 支持与解锁（演示，不接真实支付） ---------------- */
+function paidKey(){ return KEY + '-paid::' + (whoReady() ? whoKey() : anonKey()); }
+function isPaid(){ try{ return localStorage.getItem(paidKey()) === '1'; }catch(e){ return false; } }
+function openPay(){
+  if(document.getElementById('payModal')){ document.getElementById('payModal').style.display = 'flex'; return; }
+  const div = document.createElement('div');
+  div.id = 'payModal'; div.className = 'modal';
+  div.innerHTML = '<div class="paybox">' +
+    '<div class="pay-kicker">感谢支持</div>' +
+    '<h3>完整报告 · 9.9 元</h3>' +
+    '<p>PDF + 家长版 + 数据依据 + 导出</p>' +
+    '<p style="margin-top:6px;color:var(--jade);font-size:12.5px">感谢慷慨支持，喵。</p>' +
+    '<div class="pay-note">课程演示版，支付通道未接入。点“模拟支付”只会解锁本机演示，不会真实扣款。</div>' +
+    '<div class="pay-actions"><button class="btn" onclick="mockPay()">模拟支付并解锁</button><button class="btn ghost" onclick="closePay()">先看免费版</button></div>' +
+    '</div>';
+  document.body.appendChild(div);
+}
+function closePay(){ const m = document.getElementById('payModal'); if(m) m.style.display = 'none'; }
+function mockPay(){
+  try{ localStorage.setItem(paidKey(), '1'); }catch(e){}
+  closePay();
+  alert('已解锁完整报告（课程演示，未真实扣款）。');
+  if(state.ans && state.ans.filter(function(x){ return x != null; }).length >= CORE) report();
+}
+
+/* ---------------- report ---------------- */
+function report(){
+  const S = score(state.ans);
+  const top = S.rank.slice(0,3);
+  const bestKey = S.rank[0], best = DIRS[bestKey], worst = DIRS[S.rank[S.rank.length-1]];
+  const A = S.A, M = S.M;
+  const match = Math.round(M[bestKey] * 100);
+  const conf = S.gap >= 0.08 ? ['高','ok'] : (S.gap >= 0.04 ? ['中','mid'] : ['低','low']);
+
+  const grade = state.ans[0] != null ? QS[0].o[state.ans[0]][0] : '';
+  const goal = state.ans[1] != null ? QS[1].o[state.ans[1]][0] : '';
+  const isKaoyan = state.ans[1] === 1;
+  const isSenior = grade === '大四';
+  const isFresh = grade === '大一';
+  const planList = best.plan.slice();
+  let plan0 = planList[0];
+  const noProject = bestKey === 'gov' || bestKey === 'finance';
+  if(grade === '大一' && !noProject){
+    plan0 = ['第 1–2 周','选 3 个目标岗位，抄下 JD 里出现最多的 5 个词','1 页岗位认知卡'];
+    planList[0] = plan0;
+  }
+  if(grade === '大二' && !noProject){
+    plan0 = ['第 1–2 周','用 2 周做一个小项目：开个店 / 发 10 条内容 / 做 1 次分析','项目截图或链接'];
+    planList[0] = plan0;
+  }
+  if((bestKey === 'gov' || bestKey === 'finance') && /开个店|发 10 条内容|做 1 次分析/.test(plan0[1])){
+    plan0 = best.plan[0]; planList[0] = plan0;
+  }
+
+  const dimRows = DIMS.map(d => {
+    const v = Math.round(A[d.k] * 10) / 10;
+    return '<div class="dim"><div>'+d.n+'</div><div class="t"><i style="width:'+((A[d.k]-1)/4*100).toFixed(1)+'%"></i></div><div class="v">'+v+'</div></div>';
+  }).join('');
+
+  const dirRows = top.map(k => {
+    const p = Math.round(M[k] / (M[S.rank[0]] || 1) * 100);
+    return '<div class="drow"><div class="dname">'+DIRS[k].name+'</div><div class="dtrack"><i style="width:'+p+'%"></i></div><div class="dpct">'+p+'%</div></div>' +
+      '<div class="why">'+DIRS[k].reason+'</div>';
+  }).join('');
+
+  const reqRows = DIMS.map((d, j) => {
+    const req = R[bestKey][j], have = A[d.k];
+    const gapv = Math.round((have - req) * 10) / 10;
+    const tag = gapv >= 0 ? ['ok','已具备'] : (gapv >= -1 ? ['mid','接近'] : ['low','重点补']);
+    return '<tr><td>'+d.n+'</td><td>'+req+' / 5</td><td>'+have.toFixed(1)+' / 5</td><td>'+gapv.toFixed(1)+'</td>' +
+      '<td><span class="tag '+tag[0]+'">'+tag[1]+'</span></td><td class="qids">'+abilityQ(d.k)+'</td></tr>';
+  }).join('');
+
+  const donePlan = loadPlan(bestKey);
+  const planStart = new Date();
+  const planRows = planList.map(([w,t,o], idx) => {
+    const checked = donePlan.indexOf(idx) > -1;
+    const d1 = new Date(planStart.getTime() + idx * 14 * 864e5);
+    const d2 = new Date(d1.getTime() + 13 * 864e5);
+    const range = (d1.getMonth()+1)+'/'+d1.getDate()+'–'+(d2.getMonth()+1)+'/'+d2.getDate();
+    return '<div class="prow"><div class="pw">'+w+'<span class="pdate">'+range+'</span></div><div class="pt">'+t+
+      '<span class="out">产出：'+o+'</span>' +
+      '<span class="std">完成标准：产出物能直接发给别人看，不用再解释</span>' +
+      '<label class="check '+(checked?'done':'')+'"><input type="checkbox" '+(checked?'checked':'')+' onchange="togglePlan(\''+bestKey+'\','+idx+',this)"> 已完成</label></div></div>';
+  }).join('');
+
+  const certRows = CERTS.map(c => '<tr><td>'+c[0]+'</td><td>'+c[1]+'</td><td>'+c[2]+'</td><td>'+c[3]+
+    '</td><td><a class="olink" href="'+(CERT_URL[c[0]]||'')+'" target="_blank" rel="noopener">官网</a></td></tr>').join('');
+  const kyRows = KAOYAN.map(c => '<tr><td>'+c[0]+'</td><td>'+c[1]+'</td><td>'+c[2]+
+    '</td><td><a class="olink" href="'+KAOYAN_URL+'" target="_blank" rel="noopener">研招网</a></td></tr>').join('');
+
+  const sid = 'R' + Date.now().toString(36).slice(-5).toUpperCase();
+  const stage = STAGE[grade] || STAGE['大二'];
+  const gapArr = DIMS.map((d, j) => ({k:d.k, n:d.n, g:R[bestKey][j] - A[d.k]})).sort((a,b) => b.g - a.g);
+  const topGap = gapArr[0].g > 0 ? gapArr[0] : null;
+  const advice = [
+    [stage.advice[0], stage.advice[1], stage.advice[2]],
+    DIR_ADVICE[bestKey],
+    topGap ? GAP_ACTION[topGap.k] : ['把已有作品整理成作品集','没有明显短板时，拼的是呈现','① 把课程 / 社团 / 项目各选 1 个|② 每页按“背景-动作-数据-复盘”写|③ 合成 1 份 PDF|④ 找 3 个人看，删掉他们不关心的'],
+    ['本周先做', '产出：' + plan0[2], plan0[1]]
+  ];
+  const stuck = state.ans[4];
+  if(STAGE_FIX[bestKey] && STAGE_FIX[bestKey][grade || '大二']) advice[0] = STAGE_FIX[bestKey][grade || '大二'];
+  if(stuck === 3){
+    advice[2] = ['把项目讲成 3 分钟','你有项目但讲不出来，等于没有','① 选 1 个项目，按“背景-动作-数据-复盘”写 1 页|② 录 3 分钟视频|③ 找 3 个人听，记没听懂的点|④ 改 2 轮，删形容词，只留动作和数字'];
+  }
+  if(stuck === 4){
+    advice[2] = ['先补一段能写进简历的项目','快毕业时，项目比证书更能救简历','① 选 1 个可展示的项目：开店上架 / 发 10 条内容 / 做 1 次分析|② 2 周内做完，留截图和数据|③ 写成 1 页复盘|④ 放进简历，投 10 家'];
+  }
+
+  let h = (IS_DEMO ? '<div class="demo-banner">演示模式：当前是固定示例答案，不是任何人的作答，也不能导出。<button onclick="cover()">开始正式测评</button></div>' : '') +
+    '<div class="rhead"><div class="k">方向建议</div><h2 class="serif">'+best.name+'</h2>' +
+    '<div class="m">'+(IS_DEMO ? '演示 · ' : '填写人：'+escHtml(WHO.name)+' · 学号后四位 '+escHtml(WHO.last4)+' · ')+(grade ? grade + ' · ' + stage.name + ' · ' : '')+(goal ? goal + ' · ' : '')+'编号 '+sid+' · 24 题</div></div>';
+
+  const ADVICE_TAGS = ['阶段', '方向', '补短板', '本周'];
+  h += '<section class="sec"><h3>给你的建议（先看这里）</h3><div class="advice">' +
+    advice.map((c, i) => '<div class="acard ac'+(i+1)+'">' +
+      '<div class="ahead"><span class="anum">0'+(i+1)+'</span><span class="atag">'+ADVICE_TAGS[i]+'</span></div>' +
+      '<div class="at">'+c[0]+'</div>' +
+      '<div class="aw"><i>为什么</i>'+c[1]+'</div>' +
+      '<div class="ah"><i>怎么做</i>'+howHTML(c[2])+'</div>' +
+    '</div>').join('') +
+    '</div><div class="awarn"><b>现在不建议：</b>'+stage.avoid+'</div></section>';
+
+  const gapLine = (function(){
+    const arr = DIMS.map(function(d, j){ return {n:d.n, g:R[bestKey][j] - A[d.k], r:R[bestKey][j]}; })
+      .filter(function(x){ return x.r >= 3; })
+      .sort(function(a,b){ return b.g - a.g; });
+    if(!arr.length || arr[0].g <= 0.5) return '按目标岗位要求算，没有明显短板。';
+    return '按目标岗位要求算，'+arr[0].n+'差得最多（差 '+arr[0].g.toFixed(1)+' 分）。';
+  })();
+  const nDir = (CALIB.meta.direction_counts && CALIB.meta.direction_counts[bestKey]) || 0;
+  const matchLabel = match < 60 ? '相对最适合的方向' : '最适合的方向';
+
+  h += '<section class="sec"><h3>先说结论</h3><div class="concl">' +
+    '<div class="cc"><b>'+matchLabel+'</b><span>'+best.name+'（匹配度 '+match+'）——'+best.tag+'。'+best.reason+
+      (match < 60 ? '<em class="ccnote">整体匹配偏低，先把基础补齐，再看第二方向。</em>' : '')+
+      '<em class="ccnote">依据：v1.0 岗位矩阵；该方向用了 '+nDir+' 条招聘 JD 校准'+(nDir < 3 ? '，样本少' : '')+'，结论仅作参考。</em></span></div>' +
+    '<div class="cc"><b>最大短板</b><span>'+gapLine+'</span></div>' +
+    '<div class="cc"><b>这周先做的一件事</b><span>'+plan0[1]+'。产出：'+plan0[2]+'。</span></div>' +
+  '</div></section>';
+
+  h += '<section class="sec"><h3>匹配度与置信度</h3><div class="card">' +
+    '<div class="ladder" style="grid-template-columns:1fr 1fr">' +
+      '<div class="lrow" style="grid-template-columns:1fr;gap:2px"><div class="lprice" style="font-size:24px">'+match+'<span style="font-size:12px;color:#6b7280"> / 100</span></div><div class="lname">综合匹配度</div><div class="lnote">0.6×能力匹配 + 0.4×兴趣匹配</div></div>' +
+      '<div class="lrow" style="grid-template-columns:1fr;gap:2px"><div class="lprice"><span class="tag '+conf[1]+'">置信度 '+conf[0]+'</span></div><div class="lname">与第二名差 '+Math.round(S.gap*100)+' 分</div><div class="lnote">差距 < 5 分时会自动加答 6 道分支题</div></div>' +
+    '</div>' +
+    '<p class="note" style="margin-top:10px">匹配度不是“成功率”。它表示：在 6 项岗位能力上，你的现有水平对目标岗位要求的满足程度，再与兴趣加权。</p>' +
+  '</div></section>';
+
+  h += '<section class="sec"><h3>方向匹配</h3><div class="card">'+dirRows+'</div></section>';
+
+  h += '<section class="sec"><h3>能力雷达（BARS 行为锚定，1–5）</h3><div class="card"><div class="radar">' +
+    radarSVG(A)+'<div class="dims">'+dimRows+'</div></div>' +
+    '<p class="note" style="margin-top:8px">每一项都按“你做到过什么程度”打分，不是“你喜不喜欢”。</p></div></section>';
+
+  h += '<section class="sec"><h3>与「'+best.name+'」的差距（要求 vs 能力）<span class="tag ok" style="margin-left:8px;font-size:11px;vertical-align:middle">26 条核心 JD 校准</span></h3><div class="card" style="padding:0;overflow:hidden">' +
+    '<table><tr><th>能力项</th><th>岗位要求</th><th>你的能力</th><th>差距</th><th>结论</th><th>依据题号</th></tr>'+reqRows+'</table></div>' +
+    '<p class="note" style="margin-top:8px">岗位要求目前是 v1.2（26 条核心正式岗），计划扩到 300 条复核；点题号可以回看你当时的选项。</p></section>';
+
+  h += '<section class="sec"><h3>12 周行动清单</h3><div class="card">' +
+    '<div class="progressline"><span>每两周一个阶段，做完打勾，进度按姓名保存在本机</span><b id="planCount">'+donePlan.length+' / 6</b></div>' +
+    '<p class="note" style="margin:0 0 6px">每周至少 2 小时；做不完就只做第一步，别停。</p>' +
+    '<div class="plan">'+planRows+'</div></div></section>';
+
+  const reviewDate = new Date(Date.now() + 28 * 864e5).toISOString().slice(0, 10);
+  const reviews = loadReviews();
+  h += '<section class="sec"><h3>4 周后回来复盘</h3><div class="card">' +
+    '<p style="margin:0 0 6px">建议在 <b>'+reviewDate+'</b> 前后再看一次，只看三件事：</p>' +
+    '<p class="note">① 12 周清单完成了几个阶段？② 哪条建议做了、哪条没做？为什么？③ 现在最卡的是哪一步？</p>' +
+    '<textarea id="reviewNote" placeholder="写一句就行：完成了 2 个阶段；内容建议没做，因为…"></textarea>' +
+    '<div class="actions" style="justify-content:flex-start;margin-top:8px"><button class="btn small" onclick="saveReview()">保存这次复盘</button></div>' +
+    '<div class="note" id="reviewLog" style="margin-top:8px">'+reviewLogHTML(reviews)+'</div>' +
+  '</div></section>';
+
+  h += jdSection(bestKey);
+
+  const resKey = {ops:'yunying', content:'content', data:'data', cross:'listing', product:'prd', tech:'front'};
+  const resList = [];
+  [bestKey, top[1]].forEach(function(k, i){
+    (RES[k] || []).slice(0, i === 0 ? 3 : 2).forEach(function(r){
+      if(!resList.some(function(x){ return x.u === r.u; })) resList.push(r);
+    });
+  });
+  if(topGap){
+    (RES[resKey[topGap.k]] || []).slice(0, 2).forEach(function(r){
+      if(!resList.some(function(x){ return x.u === r.u; })) resList.push(r);
+    });
+  }
+  h += '<section class="sec"><h3>配套资源（先看这几个）</h3><div class="card"><div class="reslist">' +
+    resList.map(function(r){
+      const dom = r.u.replace(/^https?:\/\//, '').split('/')[0];
+      return '<a class="res" href="'+r.u+'" target="_blank" rel="noopener" onclick="window.open(this.href,\'_blank\');return false;">' +
+        '<b>'+r.t+'<i class="ropen">打开 ↗</i></b><span>'+r.p+' · '+dom+'</span></a>';
+    }).join('') +
+    '</div><p class="note" style="margin-top:10px">资源来自《电商专业视频资源清单》（365 条），按你的方向和短板筛出；链接打不开时，去 B 站搜标题。</p></div></section>';
+
+  h += '<section class="sec"><h3>市场参考</h3><div class="card"><div class="ladder" style="grid-template-columns:1fr 1fr 1fr">' +
+    '<div class="lrow" style="grid-template-columns:1fr;gap:2px"><div class="lprice" style="font-size:22px">11,794</div><div class="lname">电商全行业平均月薪（元）</div><div class="lnote">2025 年 618 周期，前程无忧样本</div></div>' +
+    '<div class="lrow" style="grid-template-columns:1fr;gap:2px"><div class="lprice" style="font-size:22px">400 万</div><div class="lname">跨境电商人才缺口</div><div class="lnote">中国跨境电商人才培养白皮书</div></div>' +
+    '<div class="lrow" style="grid-template-columns:1fr;gap:2px"><div class="lprice" style="font-size:22px">4.9 万亿</div><div class="lname">直播电商市场规模（2023）</div><div class="lnote">中国社科院人口与劳动经济研究智库</div></div>' +
+    '</div><p class="note" style="margin-top:10px">来源：《电商专业全景数据包》11_行业需求与薪酬；口径与年份以原表为准，不构成薪资承诺。</p></div></section>';
+
+  const schoolLine = (bestKey === 'data' || bestKey === 'dev')
+    ? '西邮电商课程里有商务数据分析、数据挖掘、Python、商务 AI——你选数据 / 技术方向，是顺着课程走，不是跨行。'
+    : (bestKey === 'kuajing' || bestKey === 'yunying' || bestKey === 'content')
+      ? '西邮电商的主干是管理科学与工程、工商管理、计算机；运营 / 跨境 / 内容方向是专业对口，不是从零转行。'
+      : (bestKey === 'finance' || bestKey === 'gov')
+        ? '西邮电商官方去向包括金融机构、政府部门；你选金融 / 考公，是学校常见路径之一。'
+        : '西邮电商的主干含管理科学与工程、工商管理、计算机；产品 / 供应链方向有管理类课程打底。';
+  h += '<section class="sec"><h3>校本依据</h3><div class="card school">' +
+    '<p style="margin:0">'+schoolLine+'</p>' +
+    '<details style="margin-top:8px"><summary>展开看西邮电商的专业底色</summary><div class="details-body">' +
+    '<p class="note" style="margin-top:8px">2019 年获批国家级一流本科专业建设点，授管理学学士；主干学科：管理科学与工程、工商管理、计算机科学与技术。</p>' +
+    '<p class="note">课程：商务数据分析、商务人工智能、数据挖掘、Python、电商网站设计与开发、互联网产品设计思维与实践。</p>' +
+    '<p class="note">官方去向：互联网企业、信息通信企业、金融机构、政府部门；升学名单包括北京大学、西安交通大学、西北工业大学、武汉大学、西安电子科技大学等。</p>' +
+    '<p class="note">来源：<a class="olink" href="https://zhaosheng.xupt.edu.cn/info/1309/3177.htm" target="_blank" rel="noopener">西安邮电大学本科招生网 · 电子商务专业介绍</a>（2023-06-04）。这是专业层面信息，不是个人案例。</p>' +
+    '</div></details></div></section>';
+
+  h += '<section class="sec"><h3>怎么收费</h3><div class="card"><div class="ladder">' +
+    '<div class="lrow"><div class="lprice">0 元</div><div class="lname">免费版</div><div class="lrec">所有学生</div><div class="lnote">24 题 + 4 条建议 + 12 周计划</div></div>' +
+    '<div class="lrow hot" onclick="openPay()" style="cursor:pointer"><div class="lprice">9.9</div><div class="lname">完整报告</div><div class="lrec">'+(isPaid()?'已支持':'感谢支持')+'</div><div class="lnote">PDF + 家长版 + 数据依据 + 导出 · 点击获取</div></div>' +
+    '</div><p class="note">如果有用，请花费一点小钱钱打赏一下吧。视频和官网链接不收费。</p></div></section>';
+
+  h += '<section class="sec"><h3>接下来能用的免费资源</h3><div class="card"><div class="reslist">' +
+    '<a class="res" href="https://www.icourse163.org/" target="_blank" rel="noopener" onclick="window.open(this.href,\'_blank\');return false;"><b>中国大学 MOOC<i class="ropen">打开 ↗</i></b><span>各校电商 / 数据 / 运营课程，免费</span></a>' +
+    '<a class="res" href="https://www.smartedu.cn/" target="_blank" rel="noopener" onclick="window.open(this.href,\'_blank\');return false;"><b>国家智慧教育平台<i class="ropen">打开 ↗</i></b><span>职业教育与高校课程，免费</span></a>' +
+    '<a class="res" href="https://www.shixiseng.com/" target="_blank" rel="noopener" onclick="window.open(this.href,\'_blank\');return false;"><b>实习僧<i class="ropen">打开 ↗</i></b><span>找电商运营 / 数据 / 内容实习</span></a>' +
+    '<div class="res"><b>学校就业中心 / 辅导员</b><span>免费改简历、模拟面试、查往届去向；比任何付费课都直接</span></div>' +
+    '<div class="res"><b>社团 / 三创赛 / 挑战杯</b><span>组队做一次真实项目，比证书更能写进简历</span></div>' +
+    '</div><p class="note" style="margin-top:10px">基础功能免费；需要进一步帮忙，找学校就业中心或项目组同学。</p></div></section>';
+
+  h += '<section class="sec"><h3>证书与考研路径卡</h3>' +
+    '<details><summary>证书路径卡（7 类核心证书）</summary><div class="details-body">' +
+      '<table><tr><th>证书</th><th>适用方向</th><th>建议年级</th><th>参考费用</th><th>官网</th></tr>'+certRows+'</table>' +
+      '<p class="note" style="margin-top:8px">证书边际收益递减：先有项目，再补证书；不要为了“集邮”去考。点“官网”可直接跳转报名页。</p></div></details>' +
+    '<details><summary>考研路径卡（6 个方向节选）</summary><div class="details-body">' +
+      '<table><tr><th>代码</th><th>专业</th><th>初试科目</th><th>官网</th></tr>'+kyRows+'</table>' +
+      '<p class="note" style="margin-top:8px">同一专业不同院校差异很大，务必以目标院校当年招生目录为准。</p></div></details></section>';
+
+  const rRows = DIR_KEYS.map(k => '<tr><td>'+DIRS[k].name+'</td>' +
+    DIMS.map((d, j) => '<td>'+R[k][j]+'</td>').join('') + '</tr>').join('');
+  const wCells = DIMS.map(d => '<td>'+W[d.k].toFixed(2)+'</td>').join('');
+
+  h += '<section class="sec"><h3>方法与数据说明</h3><div class="card">' +
+    '<div class="calc-intro">' +
+      '<div class="ci"><b>①</b><span>24 道题<br>→ 6 维能力 1–5</span></div>' +
+      '<div class="ci"><b>②</b><span>26 条 JD<br>→ 9×6 要求矩阵</span></div>' +
+      '<div class="ci"><b>③</b><span>加权缺口 + 兴趣<br>→ 匹配度</span></div>' +
+    '</div>' +
+    '<p class="note" style="margin:0 0 6px">先看这三步就够；公式、矩阵、台账在下面折叠里。</p>' +
+    '<details><summary>这个结果是怎么算出来的？</summary><div class="details-body">' +
+    '<p class="note">① 能力：6 个维度各 2 道 BARS 题，按“做到过什么程度”1–5 打分；<br>' +
+    '② 要求：9 个方向 × 6 项能力的岗位要求矩阵，当前是 v1.2（26 条核心正式岗；数据方向 2 条）；<br>' +
+    '③ 能力匹配：按岗位权重计算相对缺口——只惩罚“要求高于能力”的部分，1 − 缺口 = 匹配；<br>' +
+    '④ 综合匹配：0.6×能力匹配 + 0.4×兴趣匹配；<br>' +
+    '⑤ 置信度：第一名与第二名的差距，<5 分时加答 6 道分支题。</p>' +
+    '<p class="note">样本：本校 54 份问卷 + 3 位种子用户；抽样误差约 ±13%，仅作方向验证，不作统计推断。' +
+    '数据来源：《跨境电商行业人才需求与大学生能力对标报告》《电子商务专业就业 / 考证 / 转行 / 考研调研报告》。' +
+    '院校科目以当年招生目录为准；本报告不构成就业或录取承诺。</p>' +
+    '</div></details>' +
+    '<details><summary>数据依据：9×6 要求矩阵与 6 维权重</summary><div class="details-body">' +
+    '<table><tr><th>方向</th>' + DIMS.map(d => '<th>'+d.n+'</th>').join('') + '</tr>' + rRows +
+    '<tr><td>权重 W</td>' + wCells + '</tr></table>' +
+    '<p class="note" style="margin-top:8px">版本 '+CALIB.meta.version+'（'+CALIB.meta.date+'，'+CALIB.meta.jd_count+' 条核心正式岗）。R 的取法：6 维提及率平滑后，按该方向最高提及率换算为 1–4.5 分；W 为 9 个方向平均 R 归一化。</p>' +
+    '<p class="note">下一步：扩到 300 条 JD（每方向 ≥30），复核 R/W，发布 v1.3；数据、产品、供应链样本仍偏少，优先补。</p>' +
+    '</div></details>' +
+    '<details><summary>数据台账：45 条 JD / 20 条核心样本</summary><div class="details-body">'+ledgerHTML()+'</div></details>' +
+    '<details><summary>R/W 计算过程（可复核）</summary><div class="details-body">'+rwHTML()+'</div></details>' +
+    '<details><summary>数据更新：导入新的 JD 统计（CSV）</summary><div class="details-body">' +
+    '<p class="note">把“01_JD清单”另存为 CSV，只保留“处理=计入R”的行；列名：方向,运营,内容,数据,跨境,产品,技术,处理。导入后本机立即重算 R/W，不需要改代码。</p>' +
+    '<input type="file" id="csvFile" accept=".csv" onchange="importCSV(this)">' +
+    '<button class="btn small ghost" onclick="resetCalib()" style="margin-left:8px">恢复内置数据</button>' +
+    '<p class="note" style="margin-top:8px">当前：'+CALIB.meta.version+' · '+CALIB.meta.jd_count+' 条 · '+CALIB.meta.source+'</p>' +
+    '</div></details></div></section>';
+
+  const wGap = DIMS.map((d, j) => ({n:d.n, g:R[S.rank[S.rank.length-1]][j] - A[d.k]}))
+    .sort((a,b) => b.g - a.g).slice(0, 2);
+  const wP = Math.round(S.P[S.rank[S.rank.length-1]] * 100);
+  h += '<section class="sec"><h3>不建议优先考虑</h3><div class="card">' +
+    '<p style="margin:0 0 8px">'+worst.name+'：不是这个方向不好，是现在硬转代价高。</p>' +
+    '<p class="note">① 差距：'+wGap.map(x => x.n + '差 ' + x.g.toFixed(1) + ' 分').join('、')+'，补起来至少要 2–3 个月。</p>' +
+    '<p class="note">② 兴趣：你在这个方向的兴趣分只有 '+wP+' 分（满分 100），做起来容易半途而废。</p>' +
+    '<p class="note">③ 替代：先把「'+best.name+'」做出一个能讲的项目；半年后如果还想转，再用这半年的项目补差距，比现在硬转稳。</p>' +
+    '</div></section>';
+
+  h += '<div class="toolbar no-print"><button class="btn" onclick="printAll()">保存 / 打印 PDF</button>' +
+    '<button class="btn ghost" onclick="parentView()">生成家长版一页纸</button>' +
+    '<button class="btn ghost" onclick="exportAnswers()">导出我的答案</button>' +
+    '<button class="btn ghost" onclick="cover()">重新测一次</button>' +
+    '<button class="btn ghost" onclick="switchUser()">换一位使用者</button>' +
+    '<button class="btn ghost" onclick="resetAll()">清空本机记录</button></div>';
+
+  h += '<div class="foot">v4.0 最终版 · 2026-12 · 24 题核心 + 6 题分支 · 26 条核心 JD 校准<br>' +
+    '数据来源：《跨境电商行业人才需求与大学生能力对标报告》《电子商务专业就业 / 考证 / 转行 / 考研调研报告》'
+    + '《电商专业全景数据包》《电商专业视频资源清单》；匹配度为方向参考，不是成功率。</div>';
+
+  app.innerHTML = h;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function resetAll(){
+  if(whoReady()){
+    clearState();
+    try{
+      Object.keys(localStorage).forEach(function(k){
+        if(k.indexOf(KEY + '-plan-') === 0 && k.indexOf('::' + whoKey()) > -1) localStorage.removeItem(k);
+        if(k === reviewKey()) localStorage.removeItem(k);
+      });
+    }catch(e){}
+  }
+  WHO = {name:'', last4:''};
+  clearWho();
+  cover();
+}
+function printAll(){
+  if(!IS_DEMO && !isPaid()){ openPay(); return; }
+  document.querySelectorAll('details').forEach(function(d){ d.open = true; });
+  setTimeout(function(){ window.print(); }, 80);
+}
+function exportAnswers(){
+  if(IS_DEMO){ alert('演示模式不能导出，请先完成自己的正式作答。'); return; }
+  const rows = [['填写人', WHO.name + ' · 学号后四位 ' + WHO.last4], ['导出时间', new Date().toLocaleString('zh-CN', {hour12:false})], [], ['题号','题目','你的选择']];
+  state.ans.forEach(function(v, i){
+    if(v == null) return;
+    const q = QS[i];
+    const label = q.k === 'C' ? q.o[v] : q.o[v][0];
+    rows.push([i + 1, q.t, label]);
+  });
+  const csv = '\ufeff' + rows.map(function(r){
+    return r.map(function(x){ return '"' + String(x).replace(/"/g, '""') + '"'; }).join(',');
+  }).join('\r\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '电商罗盘-作答-' + WHO.name + '-' + WHO.last4 + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function reviewKey(){ return KEY + '-review::' + (whoReady() ? whoKey() : anonKey()); }
+function loadReviews(){
+  try{ return JSON.parse(localStorage.getItem(reviewKey()) || '[]'); }catch(e){ return []; }
+}
+function reviewLogHTML(rs){
+  if(!rs || !rs.length) return '还没有复盘记录。4 周后回来写一句就行。';
+  return '上次复盘：' + rs.slice(-3).reverse().map(function(r){
+    return r.date + '（' + escHtml(r.note.length > 28 ? r.note.slice(0, 28) + '…' : r.note) + '）';
+  }).join('；');
+}
+function saveReview(){
+  const el = document.getElementById('reviewNote');
+  const note = (el && el.value || '').trim();
+  if(!note){ alert('先写一句：完成了几个阶段、哪条没做、为什么。'); return; }
+  const rs = loadReviews();
+  rs.push({date:new Date().toISOString().slice(0,10), note:note});
+  try{ localStorage.setItem(reviewKey(), JSON.stringify(rs)); }catch(e){}
+  const log = document.getElementById('reviewLog');
+  if(log) log.innerHTML = reviewLogHTML(rs);
+  if(el) el.value = '';
+}
+function parentView(){
+  if(!IS_DEMO && !isPaid()){ openPay(); return; }
+  const S = score(state.ans);
+  const bestKey = S.rank[0], best = DIRS[bestKey];
+  const grade = state.ans[0] != null ? QS[0].o[state.ans[0]][0] : '';
+  const match = Math.round(S.M[bestKey] * 100);
+  const plan = best.plan.slice();
+  if(grade === '大一' && bestKey !== 'gov' && bestKey !== 'finance'){
+    plan[0] = ['第 1–2 周','选 3 个目标岗位，抄下 JD 里出现最多的 5 个词','1 页岗位认知卡'];
+  }
+  if(grade === '大二' && bestKey !== 'gov' && bestKey !== 'finance'){
+    plan[0] = ['第 1–2 周','用 2 周做一个小项目：开个店 / 发 10 条内容 / 做 1 次分析','项目截图或链接'];
+  }
+  app.innerHTML = '<div class="parent-sheet">' +
+    '<div class="ps-kicker">电商罗盘 · 家长版</div>' +
+    '<h1>给家长的一页纸</h1>' +
+    '<p class="ps-meta">'+(grade ? grade + ' · ' : '')+'电子商务专业 · '+new Date().toISOString().slice(0,10)+'</p>' +
+    '<h3>孩子适合的方向</h3>' +
+    '<p class="ps-big">'+best.name+'<span>匹配度 '+match+' / 100</span></p>' +
+    '<p>'+best.reason+'</p>' +
+    '<h3>为什么是这个方向</h3><ul>' +
+      '<li>能力：目标岗位要求的 6 项能力里，孩子的基础够用，差的项目可以补。</li>' +
+      '<li>兴趣：孩子在这个方向的兴趣分最高，做起来不容易半途而废。</li>' +
+      '<li>岗位：'+best.jobs+'；起薪参考 '+best.salary+'。</li>' +
+    '</ul>' +
+    '<h3>这学期在做什么</h3><ul>' +
+      plan.slice(0,3).map(function(p){ return '<li>'+p[0]+'：'+p[1]+'（产出：'+p[2]+'）</li>'; }).join('') +
+    '</ul>' +
+    '<h3>需要家里支持的三件事</h3><ul>' +
+      '<li>每周留出 6 小时不被打断的时间，比多给钱有用。</li>' +
+      '<li>一台能跑 Excel 和剪映的电脑，不需要买很贵的设备。</li>' +
+      '<li>不催“马上赚钱”，先看孩子能不能做出一个作品。</li>' +
+    '</ul>' +
+    '<h3>不建议花的钱</h3><ul>' +
+      '<li>高价“保 offer / 保过”培训班：不能承诺结果。</li>' +
+      '<li>为了凑简历去考一堆证：证书边际收益递减。</li>' +
+      '<li>付费内推、付费实习：大多数不靠谱。</li>' +
+    '</ul>' +
+    '<p class="ps-foot">说明：本页依据孩子的测评结果与公开岗位数据生成，不构成就业承诺；院校与专业信息以学校官方为准。</p>' +
+    '<div class="toolbar no-print"><button class="btn" onclick="window.print()">打印这一页</button><button class="btn ghost" onclick="report()">返回报告</button></div>' +
+  '</div>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+WHO = loadWho() || {name:'', last4:''};
+initGate();
+if(location.search.indexOf('demo') > -1){
+  IS_DEMO = true;
+  WHO = {name:'演示', last4:'0000'};
+  state.ans = [1,0,1,2,1, 4,0,0,0,0,1,2, 3,4,2,2,2,2,0,0,2,2,0,0, 0,0,0,0,0,0];
+  report();
+} else {
+  cover();
+}
+
+</script>
+</body>
+</html>
